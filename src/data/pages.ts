@@ -255,9 +255,14 @@ export const howToInstall = {
      cut together into one clip. Nothing here is a mock-up or a drawing.
      His profile photo was in the corner of the first shot and is painted
      over - it is his face and it has no business on a public page. */
+  /* The filenames carry a version because the site sits behind Cloudflare,
+     which caches images for four hours by default. Replacing the bytes under
+     the same name left the old poster being served from cache while the new
+     clip played underneath it. A new name is a new cache key, so a replacement
+     is live everywhere the moment it deploys. Bump the number next time. */
   video: {
-    src: '/install-xapk.mp4',
-    poster: '/install-xapk.jpg',
+    src: '/install-xapk-v2.mp4',
+    poster: '/install-xapk-v2.jpg',
     caption: 'The whole install, end to end. 33 seconds.',
   },
   sections: [
