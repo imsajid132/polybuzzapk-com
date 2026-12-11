@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { whatHappened as c } from '../data/pages.ts';
+---
+
+<Base title={c.meta.title} description={c.meta.description} path="/what-happened/">
+  <div class="wrap head">
+    <h1>{c.h1}</h1>
+    <p class="lede">{c.lede}</p>
+  </div>
+
+  <div class="wrap body">
+    {c.sections.map((s) => (
+      <section id={s.id}>
+        <div class="section__head"><h2>{s.title}</h2></div>
+        <div class="prose">
+          {s.body.map((p) => <p set:html={p} />)}
+        </div>
+        {s.callout && (
+          <div class="callouts">
+            <p class="callout callout--warn" set:html={s.callout} />
+          </div>
+        )}
+      </section>
+    ))}
+
+    <p class="note">
+      Need the file? The <a href="/">PolyBuzz APK download</a> is on the homepage,
+      with the package name and hash to check it against.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .head { padding-top: 3rem; }
+  .head .lede { margin-top: 0.9rem; }
+  .body { margin-top: 2.4rem; }
+</style>

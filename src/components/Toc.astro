@@ -1,0 +1,67 @@
+---
+interface Props {
+  items: { id: string; label: string }[];
+}
+const { items } = Astro.props;
+---
+
+<nav class="toc" aria-label="On this page">
+  <h2 class="toc__h">On this page</h2>
+  <ol>
+    {items.map((i, n) => (
+      <li>
+        <a href={`#${i.id}`}>
+          <span class="toc__n">{String(n + 1).padStart(2, '0')}</span>
+          {i.label}
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .toc {
+    padding: 20px 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+  }
+
+  .toc__h {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-faint);
+    margin-bottom: 0.8rem;
+  }
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.1rem 1.6rem;
+  }
+  @media (max-width: 640px) {
+    ol { grid-template-columns: 1fr; }
+  }
+
+  a {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  a:hover { color: var(--accent-lt); }
+
+  .toc__n {
+    color: var(--text-faint);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    padding-top: 0.15rem;
+    flex: none;
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+interface Props {
+  label: string;
+  href: string;
+  meta: string;
+  hash?: string;
+  note?: string;
+}
+const { label, href, meta, hash, note } = Astro.props;
+---
+
+<div class="dl">
+  <a class="btn btn--primary btn--lg btn--block" href={href} rel="nofollow">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1Zm-7 15a1 1 0 0 1 1 1h12a1 1 0 1 1 0 2H6a2 2 0 0 1-2-2 1 1 0 0 1 1-1Z"/>
+    </svg>
+    {label}
+  </a>
+
+  <p class="dl__meta">{meta}</p>
+  {hash && (
+    <p class="dl__hash">
+      SHA-256 <code>{hash}</code>
+    </p>
+  )}
+  {note && <p class="dl__note">{note}</p>}
+</div>
+
+<style>
+  .dl {
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow);
+    max-width: 520px;
+  }
+
+  .dl__meta {
+    margin-top: 0.8rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .dl__hash {
+    margin-top: 0.5rem;
+    text-align: center;
+    color: var(--text-faint);
+    font-size: 0.78rem;
+    /* A 64-character hash has nowhere to break on a phone, so let it break
+       anywhere rather than push the card wider than the screen. */
+    overflow-wrap: anywhere;
+  }
+  .dl__hash code { font-size: 0.95em; }
+
+  .dl__note {
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--border-sm);
+    color: var(--text-faint);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+</style>

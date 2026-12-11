@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import TextPage from '../components/TextPage.astro';
+import { legal } from '../data/pages.ts';
+const c = legal.disclaimer;
+---
+<Base title={c.meta.title} description={c.meta.description} path="/disclaimer/">
+  <TextPage h1={c.h1} updated={c.updated} body={c.body} />
+</Base>

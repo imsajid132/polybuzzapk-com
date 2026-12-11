@@ -1,0 +1,24 @@
+---
+interface Props {
+  h1: string;
+  updated?: string;
+  body: string[];
+}
+const { h1, updated, body } = Astro.props;
+---
+
+<div class="wrap txt">
+  <h1>{h1}</h1>
+  {updated && <p class="txt__date">Last updated {updated}</p>}
+  <div class="prose txt__body">
+    {body.map((p) => <p set:html={p} />)}
+  </div>
+</div>
+
+<style>
+  .txt { padding-top: 3rem;
+    padding-bottom: 1rem; max-width: 760px; }
+  .txt__date { margin-top: 0.7rem; color: var(--text-faint); font-size: 0.88rem; }
+  .txt__body { margin-top: 1.8rem; }
+  .txt__body :global(p) { max-width: none; }
+</style>

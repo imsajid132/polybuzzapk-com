@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { alternatives as c } from '../data/pages.ts';
+---
+
+<Base title={c.meta.title} description={c.meta.description} path="/alternatives/">
+  <div class="wrap head">
+    <h1>{c.h1}</h1>
+    <p class="lede">{c.lede}</p>
+  </div>
+
+  <div class="wrap list">
+    {c.apps.map((a, i) => (
+      <article class="app">
+        <div class="app__n">{String(i + 1).padStart(2, '0')}</div>
+        <div>
+          <h2>{a.name}</h2>
+          <p class="app__by">{a.by}</p>
+          <p class="app__p">{a.p}</p>
+          <ul class="app__pts">
+            <li class="good">{a.good}</li>
+            <li class="bad">{a.bad}</li>
+          </ul>
+        </div>
+      </article>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .head { padding-top: 3rem; }
+  .head .lede { margin-top: 0.9rem; }
+
+  .list { margin-top: 2.4rem; display: grid; gap: 1rem; }
+
+  .app {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 16px;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+  }
+  @media (max-width: 560px) {
+    .app { grid-template-columns: 1fr; gap: 8px; }
+  }
+
+  .app__n {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: var(--accent-lt);
+    padding-top: 0.2rem;
+  }
+
+  .app h2 { font-size: 1.2rem; }
+  .app__by { color: var(--text-faint); font-size: 0.85rem; margin-top: 0.15rem; }
+  .app__p { color: var(--text-muted); margin-top: 0.7rem; }
+
+  .app__pts { list-style: none; margin: 0.9rem 0 0; padding: 0; display: grid; gap: 0.35rem; }
+  .app__pts li { display: flex; gap: 9px; font-size: 0.92rem; color: var(--text-muted); }
+  .app__pts li::before { flex: none; font-weight: 700; }
+  .good::before { content: '+'; color: var(--ok); }
+  .bad::before  { content: '–'; color: var(--bad); }
+</style>

@@ -1,0 +1,257 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import Toc from '../components/Toc.astro';
+import Faq from '../components/Faq.astro';
+import DataTable from '../components/DataTable.astro';
+import DownloadBox from '../components/DownloadBox.astro';
+import {
+  file, file32, meta, hero, toc, whyGone, whereNow, whatYouGet, fileDetails,
+  builds, sizes, install, verify, aboutApp, versions, alternatives, faq,
+} from '../data/home.ts';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: file.name,
+    alternateName: file.oldName,
+    operatingSystem: 'Android 7.0+',
+    applicationCategory: 'EntertainmentApplication',
+    softwareVersion: file.version,
+    datePublished: '2026-11-30',
+    author: { '@type': 'Organization', name: file.developer },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') },
+    })),
+  },
+];
+---
+
+<Base title={meta.title} description={meta.description} path="/" jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="wrap hero__in">
+      <ul class="chips">
+        {hero.chips.map((c, i) => (
+          <li class:list={['chip', { 'chip--accent': i === 0, 'chip--warn': i === 3 }]}>{c}</li>
+        ))}
+      </ul>
+
+      <h1>{hero.h1}</h1>
+      <p class="hero__sub">{hero.sub}</p>
+
+      <div class="hero__grid">
+        <div class="prose">
+          {hero.lede.map((p, i) => <p class:list={[{ lede: i === 0 }]}>{p}</p>)}
+        </div>
+
+        <DownloadBox
+          label={hero.button}
+          href={file.href}
+          meta={`Version ${file.version} · ${file.size} · ${file.minAndroid}`}
+          hash={file.sha256}
+          note={hero.note}
+        />
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <Toc items={toc} />
+  </div>
+
+  <div class="wrap body">
+    <Section id="why-gone" title={whyGone.title}>
+      <div class="prose">
+        {whyGone.body.map((p) => <p set:html={p} />)}
+      </div>
+      <div class="callouts">
+        <p class="callout" set:html={whyGone.callout} />
+      </div>
+      <p class="note pad">{whyGone.tableLede}</p>
+      <DataTable head={whyGone.head} rows={whyGone.rows} rowHeaders />
+      <p class="note pad" set:html={whyGone.cta} />
+    </Section>
+
+    <Section id="where-now" title={whereNow.title} lede={whereNow.lede}>
+      <DataTable head={whereNow.head} rows={whereNow.rows} rowHeaders />
+      <div class="prose pad">
+        {whereNow.body.map((p) => <p set:html={p} />)}
+      </div>
+    </Section>
+
+    <Section id="what-you-get" title={whatYouGet.title} lede={whatYouGet.lede}>
+      <ul class="points">
+        {whatYouGet.points.map((p) => (
+          <li>
+            <h3>{p.h}</h3>
+            <p>{p.p}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="pad">
+        <DataTable head={whatYouGet.checkHead} rows={whatYouGet.check} rowHeaders />
+      </div>
+    </Section>
+
+    <Section id="file-details" title={fileDetails.title}>
+      <DataTable head={fileDetails.head} rows={fileDetails.rows} rowHeaders />
+      <p class="note pad" set:html={fileDetails.after} />
+    </Section>
+
+    <Section id="builds" title={builds.title} lede={builds.lede}>
+      <DataTable head={builds.head} rows={builds.rows} rowHeaders />
+      <div class="prose pad">
+        {builds.body.map((p) => <p set:html={p} />)}
+      </div>
+      <div class="pad">
+        <DownloadBox
+          label="Download the 32-bit build"
+          href={file32.href}
+          meta={`Version ${file32.version} · ${file32.size} · armeabi-v7a`}
+          hash={file32.sha256}
+        />
+        <p class="note" set:html={builds.note} />
+      </div>
+    </Section>
+
+    <Section id="file-size" title={sizes.title}>
+      <div class="prose">
+        {sizes.body.map((p) => <p set:html={p} />)}
+      </div>
+      <div class="callouts">
+        <p class="callout callout--warn" set:html={sizes.callout} />
+      </div>
+    </Section>
+
+    <Section id="install" title={install.title} lede={install.lede}>
+      <ol class="steps">
+        {install.steps.map((s) => (
+          <li>
+            <h3>{s.h}</h3>
+            <p set:html={s.p} />
+          </li>
+        ))}
+      </ol>
+      <div class="callouts">
+        <p class="callout callout--warn" set:html={install.callout} />
+      </div>
+    </Section>
+
+    <Section id="verify" title={verify.title}>
+      <div class="prose">
+        {verify.body.map((p) => <p set:html={p} />)}
+      </div>
+      <ul class="points pad">
+        {verify.checks.map((c) => (
+          <li>
+            <h3>{c.h}</h3>
+            <p set:html={c.p} />
+          </li>
+        ))}
+      </ul>
+      <div class="callouts">
+        {verify.callouts.map((c) => <p class="callout callout--warn" set:html={c} />)}
+      </div>
+    </Section>
+
+    <Section id="about-app" title={aboutApp.title} lede={aboutApp.lede}>
+      <ul class="points">
+        {aboutApp.features.map((f) => (
+          <li>
+            <h3>{f.h}</h3>
+            <p>{f.p}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="note pad" set:html={aboutApp.after} />
+    </Section>
+
+    <Section id="versions" title={versions.title} lede={versions.lede}>
+      <DataTable head={versions.head} rows={versions.rows} rowHeaders />
+      <p class="note pad" set:html={versions.after} />
+    </Section>
+
+    <Section id="alternatives" title={alternatives.title} lede={alternatives.lede}>
+      <DataTable head={alternatives.head} rows={alternatives.rows} rowHeaders />
+      <p class="note pad" set:html={alternatives.after} />
+    </Section>
+
+    <Section id="faq" title="Questions people ask">
+      <Faq items={faq} />
+    </Section>
+  </div>
+</Base>
+
+<style>
+  .hero {
+    padding: 3rem 0 2.6rem;
+    background:
+      radial-gradient(60rem 26rem at 18% -10%, var(--accent-tint), transparent 70%);
+    border-bottom: 1px solid var(--border-sm);
+  }
+
+  .hero__in > * + * { margin-top: 1rem; }
+
+  .hero__sub { color: var(--text-faint); font-size: 0.95rem; }
+
+  .hero__grid {
+    margin-top: 1.8rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2.4rem;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .hero__grid { grid-template-columns: 1fr; gap: 1.6rem; }
+  }
+
+  .points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.1rem;
+  }
+  .points h3 { margin-bottom: 0.25rem; }
+  .points p { color: var(--text-muted); }
+
+  .steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    gap: 1.1rem;
+  }
+  .steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .steps li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--accent-tint);
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    color: var(--accent-lt);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .steps h3 { margin-bottom: 0.2rem; }
+  .steps p { color: var(--text-muted); }
+
+  .pad { margin-top: 1.1rem; }
+</style>

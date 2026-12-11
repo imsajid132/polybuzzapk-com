@@ -1,0 +1,64 @@
+---
+/* Homepage ke alawa content pages ka dhaancha. Har section ke paas apne
+   paragraphs hote hain, aur zaroorat pade to ek table ya callout bhi. */
+import DataTable from './DataTable.astro';
+import Faq from './Faq.astro';
+
+interface Section {
+  id: string;
+  title: string;
+  body: string[];
+  table?: { head: string[]; rows: string[][]; rowHeaders?: boolean };
+  callout?: string;
+}
+interface Props {
+  h1: string;
+  lede: string;
+  sections: Section[];
+  faq?: { q: string; a: string }[];
+  footer?: string;
+}
+const { h1, lede, sections, faq, footer } = Astro.props;
+---
+
+<div class="wrap head">
+  <h1>{h1}</h1>
+  <p class="lede">{lede}</p>
+</div>
+
+<div class="wrap body">
+  {sections.map((s) => (
+    <section id={s.id}>
+      <div class="section__head"><h2>{s.title}</h2></div>
+      <div class="prose">
+        {s.body.map((p) => <p set:html={p} />)}
+      </div>
+      {s.table && (
+        <div class="art__table">
+          <DataTable head={s.table.head} rows={s.table.rows} rowHeaders={s.table.rowHeaders} />
+        </div>
+      )}
+      {s.callout && (
+        <div class="callouts">
+          <p class="callout callout--warn" set:html={s.callout} />
+        </div>
+      )}
+    </section>
+  ))}
+
+  {faq && (
+    <section id="faq">
+      <div class="section__head"><h2>Questions people ask</h2></div>
+      <Faq items={faq} />
+    </section>
+  )}
+
+  {footer && <p class="note" set:html={footer} />}
+</div>
+
+<style>
+  .head { padding-top: 3rem; }
+  .head .lede { margin-top: 0.9rem; }
+  .body { margin-top: 2.4rem; }
+  .art__table { margin-top: 1.4rem; }
+</style>

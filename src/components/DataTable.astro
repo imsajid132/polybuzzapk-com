@@ -1,0 +1,120 @@
+---
+interface Props {
+  head: string[];
+  rows: string[][];
+  /** First column becomes a row header. Right for spec tables. */
+  rowHeaders?: boolean;
+  caption?: string;
+}
+const { head, rows, rowHeaders = false, caption } = Astro.props;
+
+/* On phones every cell is labelled with its column name. A two-column spec
+   table is the exception: there the row header already names the value, so a
+   label would only repeat it. */
+const cellLabels = !(rowHeaders && head.length <= 2);
+---
+
+<div class="scroller">
+  <table>
+    {caption && <caption>{caption}</caption>}
+    <thead>
+      <tr>{head.map((h) => <th scope="col">{h}</th>)}</tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          {row.map((cell, i) =>
+            rowHeaders && i === 0 ? (
+              <th scope="row" set:html={cell} />
+            ) : (
+              <td data-label={cellLabels ? head[i] : undefined} set:html={cell} />
+            )
+          )}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .scroller {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+  }
+
+  table {
+    width: 100%;
+    min-width: 440px;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  caption {
+    caption-side: top;
+    text-align: left;
+    padding: 14px 18px 0;
+    color: var(--text-faint);
+    font-size: 0.85rem;
+  }
+
+  th, td {
+    padding: 12px 18px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border-sm);
+    /* Ek 64-character hash ke andar todne ki koi jagah nahi hoti, aur wo
+       phone par poore page ko chauda kar deta hai. Zaroorat padne par hi
+       todo — aam shabd isse chhute nahi. */
+    overflow-wrap: anywhere;
+  }
+
+  thead th {
+    background: var(--raised);
+    color: var(--text-faint);
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+
+  tbody th { color: var(--text); font-weight: 600; }
+  tbody td { color: var(--text-muted); }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td { border-bottom: 0; }
+
+  /* Phones: a 440px table meant dragging sideways to read a row, and most of
+     these readers are on a phone. Below 620px each row becomes its own card
+     and every cell carries its column name, so nothing is cut off. */
+  @media (max-width: 620px) {
+    .scroller { overflow-x: visible; }
+    table { min-width: 0; }
+    thead { display: none; }
+
+    tbody tr { display: block; border-bottom: 1px solid var(--border); }
+    tbody tr:last-child { border-bottom: 0; }
+
+    tbody th,
+    tbody td { display: block; padding: 4px 18px; border-bottom: 0; }
+
+    tbody th[scope='row'] {
+      padding-top: 16px;
+      font-size: 1rem;
+    }
+
+    tbody td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 1px;
+      color: var(--text-faint);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    tbody td:last-child { padding-bottom: 16px; }
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import PageHead from '../components/PageHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  noindex?: boolean;
+  jsonLd?: unknown[];
+}
+const { title, description, path, noindex, jsonLd } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <PageHead {title} {description} {path} {noindex} {jsonLd} />
+    <script is:inline>
+      /* Runs before paint so the page never flashes the wrong theme. Dark is
+         the default, so only a stored "light" has to be applied. */
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch (e) {}
+    </script>
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script is:inline>
+      document.querySelector('.themer')?.addEventListener('click', () => {
+        const light = document.documentElement.dataset.theme === 'light';
+        if (light) {
+          delete document.documentElement.dataset.theme;
+          localStorage.setItem('theme', 'dark');
+        } else {
+          document.documentElement.dataset.theme = 'light';
+          localStorage.setItem('theme', 'light');
+        }
+      });
+    </script>
+
+    <style is:global>
+      .skip {
+        position: absolute;
+        left: -9999px;
+        top: 8px;
+        padding: 10px 16px;
+        background: var(--btn-bg);
+        color: var(--btn-fg);
+        border-radius: var(--r-sm);
+        z-index: 100;
+      }
+      .skip:focus { left: 16px; }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import TextPage from '../components/TextPage.astro';
+import { about as c } from '../data/pages.ts';
+---
+<Base title={c.meta.title} description={c.meta.description} path="/about/">
+  <TextPage h1={c.h1} body={c.body} />
+</Base>
