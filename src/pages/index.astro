@@ -288,8 +288,8 @@ const jsonLd = [
      fastest way to tell someone they are on the page for the right app. */
   .hero__id { display: flex; align-items: flex-start; gap: 16px; }
   .hero__icon {
-    width: 92px;
-    height: 92px;
+    width: 86px;
+    height: 86px;
     flex: none;
     border: 3px solid var(--border);
     border-radius: 21px;
@@ -374,11 +374,17 @@ const jsonLd = [
   }
   .intro p:first-child { font-size: 1.12rem; color: var(--text-muted); }
 
+  /* On a wide screen the heading is large enough that a 86px icon read as an
+     afterthought beside it. */
+  @media (min-width: 881px) {
+    .hero__icon { width: 124px; height: 124px; border-radius: 28px; }
+  }
+
   @media (max-width: 880px) {
     .hero__deck { grid-template-columns: 1fr; gap: 1.8rem; }
     .hero__cta, .facts { max-width: none; }
   }
-  @media (max-width: 440px) {
+  @media (max-width: 400px) {
     .hero__id { gap: 13px; }
     .hero__icon { width: 68px; height: 68px; border-radius: 17px; }
   }

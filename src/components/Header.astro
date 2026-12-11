@@ -140,12 +140,32 @@ const here = Astro.url.pathname;
     .nav {
       order: 3;
       width: 100%;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 2px;
+      flex-wrap: wrap;
+      gap: 2px 18px;
+      margin-left: -2px;
     }
-    .nav::-webkit-scrollbar { display: none; }
-    .nav__a { white-space: nowrap; }
+    /* Three bordered pills wanted 344px of a 320px row, so one of them was
+       always being cut. Boxes are what cost the width, so on a phone the
+       links are plain text and the current page is marked with a rule under
+       it instead. They fit one row from 345px up, and wrap cleanly below. */
+    .nav__a {
+      white-space: nowrap;
+      padding: 10px 2px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      border-radius: 0;
+      background: none;
+      font-size: 0.9rem;
+    }
+    .nav__a:hover { border-color: transparent; color: var(--text); }
+    .nav__a.is-here {
+      background: none;
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
     .tog { order: 2; margin-left: 0; }
   }
 </style>

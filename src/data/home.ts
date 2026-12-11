@@ -81,7 +81,7 @@ export const meta = {
 };
 
 export const hero = {
-  h1: 'PolyBuzz APK — download PolyBuzz for Android',
+  h1: 'Download PolyBuzz APK for Android',
   sub: 'Cloud Whale Interactive Technology · AI character chat',
   /* Above the fold sirf wahi numbers jo file se khud nikale gaye hain. */
   chips: [
