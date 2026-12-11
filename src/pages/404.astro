@@ -1,0 +1,67 @@
+---
+/* GitHub Pages serves this for anything it cannot find. Without it, people who
+   follow an old or mistyped link land on GitHub's own grey page, which says
+   nothing about this site and offers no way back to the file they came for. */
+import Base from '../layouts/Base.astro';
+import { file } from '../data/home.ts';
+---
+
+<Base
+  title="Page not found — PolyBuzz APK"
+  description="That page is not here. The PolyBuzz download and the install steps are on the homepage."
+  path="/404/"
+  noindex>
+  <div class="wrap lost">
+    <p class="lost__code">404</p>
+    <h1>That page is not here</h1>
+    <p class="lede">
+      The link is either mistyped or points at something this site never had.
+      Nothing has been taken down — the file and the instructions are where they
+      have always been.
+    </p>
+
+    <ul class="lost__links">
+      <li>
+        <a href="/"><b>Download PolyBuzz {file.version}</b><span>The signed file, the hash, and the install steps</span></a>
+      </li>
+      <li>
+        <a href="/what-happened/"><b>What happened to PolyBuzz</b><span>Why it left both app stores, and what still works</span></a>
+      </li>
+      <li>
+        <a href="/alternatives/"><b>Apps like PolyBuzz</b><span>Five that are still on Google Play</span></a>
+      </li>
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .lost { padding-block: 3.6rem 5rem; max-width: 46rem; }
+  .lost__code {
+    font-family: var(--font-display);
+    font-size: clamp(3.4rem, 13vw, 5.6rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 0.5rem;
+  }
+  .lost h1 { font-size: clamp(1.7rem, 5.4vw, 2.5rem); letter-spacing: -0.03em; }
+  .lost .lede { margin-top: 0.9rem; color: var(--text-muted); font-size: 1.07rem; }
+
+  .lost__links { list-style: none; margin: 2.2rem 0 0; padding: 0; display: grid; gap: 12px; }
+  .lost__links a {
+    display: block;
+    padding: 15px 18px;
+    border: 3px solid var(--border-sm);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    text-decoration: none;
+    color: inherit;
+  }
+  .lost__links a:hover { border-color: var(--accent); background: var(--raised); }
+  .lost__links b { display: block; font-family: var(--font-display); font-size: 1.04rem; }
+  .lost__links span { display: block; margin-top: 3px; color: var(--text-faint); font-size: 0.92rem; }
+</style>

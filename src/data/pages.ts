@@ -32,6 +32,16 @@ export const whatHappened = {
       ],
     },
     {
+      id: 'still-works',
+      title: 'What still works, and what does not',
+      body: [
+        'This is the part worth checking yourself rather than taking anyone’s word for, because all of it is visible from your own phone in about a minute.',
+        '<strong>Still working:</strong> polybuzz.ai loads. Signing in works, with the same email or the same Google or Apple account you used before. Your characters, your chat history and anything you paid for are all still there, because none of it ever lived on your phone. Copies of the app that were installed before 5 December keep running and keep talking to the same servers.',
+        '<strong>Not working:</strong> the Play Store listing, the App Store listing, and every link that pointed at either of them. New installs through the stores, on either platform. Automatic updates, which came through the stores and now have nothing to come through.',
+        'That split matters more than it sounds. A company that had shut down, run out of money or been ordered to stop would have taken the servers with it. Servers that answer are the clearest evidence available that this is a distribution problem, not the end of the service.',
+      ],
+    },
+    {
       id: 'why',
       title: 'Why it probably happened',
       body: [
@@ -40,11 +50,30 @@ export const whatHappened = {
       ],
     },
     {
-      id: 'now',
-      title: 'What to do now',
+      id: 'android',
+      title: 'If you are on Android',
       body: [
-        'If you are on Android and want the app back, install the original APK. If you are on iPhone, there is no sideloading route — open polybuzz.ai in Safari and add it to your home screen.',
-        'Either way your account is untouched. Characters, chats and membership live on the server.',
+        'You have the easier route of the two. Android allows apps from outside the Play Store, so the original signed file installs normally once you let your browser hand it to the installer.',
+        'Two things are worth getting right. Install the developer’s own signed build, not a repackaged one — Android refuses to install anything over your existing copy unless the signing certificate matches, so a modified file forces you to delete the app and lose your local data first. And know that nothing will update it for you any more; a sideloaded app stays on the version you installed until you install a newer one yourself.',
+        'The <a href="/">PolyBuzz APK download</a> is on the homepage, with the package name, the file hash and the signing certificate printed next to it so you can check what you are installing against what we say it is.',
+      ],
+    },
+    {
+      id: 'iphone',
+      title: 'If you are on iPhone',
+      body: [
+        'Nobody else writing about this seems willing to say it plainly, so: there is no sideloading route on iPhone. iOS installs apps from the App Store, and the App Store no longer lists this one. Any page offering you a PolyBuzz IPA, a profile to install, or an “Apple sideload” is either selling you something or worse.',
+        'What does work is the website. Open polybuzz.ai in Safari, sign in, and tap Share, then <strong>Add to Home Screen</strong>. You get an icon on your home screen that opens straight into the chat with no browser chrome around it, and your account, characters and history are all the same ones.',
+        'What you lose compared with the app is push notifications and anything that depended on the app being installed. For reading and writing chats, the browser does the same job.',
+      ],
+    },
+    {
+      id: 'return',
+      title: 'Will it come back?',
+      body: [
+        'Nobody can answer that honestly, and this page will not pretend to. What can be said is what a return would actually look like, so you can recognise it rather than take someone’s word for it.',
+        'If the listing is restored, the Play Store link starts resolving again and searching Play for the name returns the app rather than its competitors. That is the only signal that counts. A post claiming it is back, a new listing under a slightly different name, or a download page saying “re-uploaded” is none of those things.',
+        'Until then nothing you need to do is urgent. The account is safe on the server whether or not you install anything, so there is no version of this where waiting costs you your chats.',
       ],
     },
   ],
@@ -62,8 +91,21 @@ export const alternatives = {
     'If you would rather not sideload anything, these are the closest apps ' +
     'that are still distributed normally. Check the store listing before you ' +
     'install — this category changes fast.',
+  warning:
+    'Before you pick one: <strong>nothing comes with you.</strong> Characters, chat history and ' +
+    'membership all live on PolyBuzz\u2019s own servers, and no app here can read them. ' +
+    'Moving across means starting from an empty account, rebuilding any character ' +
+    'you made yourself, and paying separately if you were paying before. That is ' +
+    'true of every app on this list, so it is worth being sure you want to move ' +
+    'rather than just open polybuzz.ai in a browser.',
+  after:
+    'One habit worth keeping whichever you choose: these apps sit in the category ' +
+    'both stores spent 2026 tightening the rules around, and listings in it move. ' +
+    'Open the store page and check the app is still there and still updated before ' +
+    'you put time into building an account inside it.',
   apps: [
     {
+      id: 'character-ai',
       name: 'Character.AI',
       by: 'Character.AI',
       p: 'The biggest character library by a wide margin, and the most consistent writing. Its filter is stricter than PolyBuzz ever was, which is the main thing people complain about when they move across.',
@@ -71,6 +113,7 @@ export const alternatives = {
       bad: 'Strictest content filter of the group',
     },
     {
+      id: 'talkie',
       name: 'Talkie',
       by: 'SUBSUP',
       p: 'The closest thing to PolyBuzz in feel: character cards, images, voice, and a big library of user-made characters. If you want a straight swap, start here.',
@@ -78,6 +121,7 @@ export const alternatives = {
       bad: 'Heavier monetisation than it first appears',
     },
     {
+      id: 'emochi',
       name: 'Emochi',
       by: 'FlowGPT',
       p: 'Smaller and newer, but actively updated and still on Google Play. Worth a look if the big two feel too restrictive.',
@@ -85,6 +129,7 @@ export const alternatives = {
       bad: 'Smaller character library',
     },
     {
+      id: 'chai',
       name: 'Chai',
       by: 'Chai Research',
       p: 'Simple, fast, and built almost entirely on user-made bots. Its store status has been unstable through 2026, so check before you rely on it.',
@@ -92,6 +137,7 @@ export const alternatives = {
       bad: 'Store availability has been inconsistent',
     },
     {
+      id: 'polybuzz-web',
       name: 'The PolyBuzz website',
       by: 'Cloud Whale',
       p: 'Not an alternative so much as the obvious answer: polybuzz.ai still works, in any browser, with your existing account. Add it to your home screen and it behaves close enough to the app.',

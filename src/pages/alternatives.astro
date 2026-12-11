@@ -1,17 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
+import Toc from '../components/Toc.astro';
 import { alternatives as c } from '../data/pages.ts';
+
+const toc = c.apps.map((a) => ({ id: a.id, label: a.name }));
+const crumbs = [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://polybuzzapk.com/' },
+  { '@type': 'ListItem', position: 2, name: 'Apps like PolyBuzz' },
+];
 ---
 
-<Base title={c.meta.title} description={c.meta.description} path="/alternatives/">
+<Base title={c.meta.title} description={c.meta.description} path="/alternatives/"
+  jsonLd={[{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs }]}>
   <div class="wrap head">
     <h1>{c.h1}</h1>
     <p class="lede">{c.lede}</p>
   </div>
 
   <div class="wrap list">
+    <Toc items={toc} />
+    <p class="callout callout--warn warn" set:html={c.warning} />
     {c.apps.map((a, i) => (
-      <article class="app">
+      <article class="app" id={a.id}>
         <div class="app__n">{String(i + 1).padStart(2, '0')}</div>
         <div>
           <h2>{a.name}</h2>
@@ -24,10 +34,19 @@ import { alternatives as c } from '../data/pages.ts';
         </div>
       </article>
     ))}
+    <p class="after" set:html={c.after} />
   </div>
 </Base>
 
 <style>
+  .warn { margin-bottom: 1.9rem; }
+  .after {
+    margin-top: 1.8rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    border-top: 3px solid var(--border-sm);
+    padding-top: 1.4rem;
+  }
   .head { padding-top: 3rem; }
   .head .lede { margin-top: 0.9rem; }
 

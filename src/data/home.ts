@@ -76,9 +76,8 @@ export const builds = {
 export const meta = {
   title: 'PolyBuzz APK Download 2.3.10 — PolyBuzz AI Chat for Android',
   description:
-    'Google removed PolyBuzz from the Play Store on 5 December 2026. ' +
-    'Download the original PolyBuzz 2.3.10 file, install it on Android, and ' +
-    'check the signature — plus where the PolyBuzz website and web chat live now.',
+    'PolyBuzz APK download: the original signed 2.3.10 file, with the steps ' +
+    'to install it on Android and the hash to check it against.',
 };
 
 export const hero = {
@@ -97,7 +96,7 @@ export const hero = {
   lede: [
     'Google removed the PolyBuzz listing from the Play Store on 5 December 2026. Apple removed the iPhone app seven weeks earlier, on 15 October. Neither company has explained the decision, and PolyBuzz has not published a statement about either removal.',
     'The service itself kept running. PolyBuzz stores your account, your characters and your chat history on its own servers, and the website still serves them to any browser. Only the Android install route broke.',
-    'This page hosts version 2.3.10 — the same build the stores carried, with the developer\u2019s own signature intact. We opened the file and read its manifest and signing block before publishing it, and every number below comes from that file rather than from another listing.',
+    'This page hosts the PolyBuzz APK, version 2.3.10 — the same build the stores carried, with the developer\u2019s own signature intact. We opened the file and read its manifest and signing block before publishing it, and every number below comes from that file rather than from another listing.',
   ],
   button: 'Download PolyBuzz 2.3.10',
   note: 'No sign-up and no redirect pages. One click starts the file.',
