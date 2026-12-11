@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>1 — Character wall</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* 1 — CHARACTER WALL. The first thing you see is who is inside: a wall of
+   character cards, dimmed, with the download floating on top of it. The
+   app's own language — portrait, chat count, hook line, tag chips — is the
+   page's language too. */
+:root{--bg:#08070d;--card:#13111c;--card2:#1a1726;--line:#272334;--ink:#f3f1fa;--ink2:#a49fbd;--ink3:#6c6786;
+      --v:#8b74ff;--v2:#c7bdff;--v3:#6a4ff0;--ok:#4fdca2}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+.bar{position:relative;z-index:5}
+.bar .w{display:flex;align-items:center;height:66px;gap:12px}
+.bar b{font:700 17px Outfit;letter-spacing:-.02em}.bar b i{font-style:normal;color:var(--v2)}
+.bar nav{margin-left:auto;display:flex;gap:4px}
+.bar nav a{font:500 14px Outfit;color:var(--ink3);text-decoration:none;padding:7px 12px;border-radius:9px}
+.bar nav a.on{color:var(--ink);background:var(--card)}
+
+/* ---- the wall ---- */
+.hero{position:relative;padding:18px 0 46px;overflow:hidden}
+.wall{position:absolute;inset:-40px -10px auto;height:560px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;
+      transform:rotate(-7deg) scale(1.22);opacity:.5;filter:saturate(.85)}
+.wall .p{border-radius:16px;aspect-ratio:3/4;position:relative;overflow:hidden}
+.wall .p svg{position:absolute;inset:0;width:100%;height:100%}
+.fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,13,.45) 0%,rgba(8,7,13,.86) 48%,var(--bg) 82%)}
+.hero .w{position:relative;z-index:2}
+.chips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:26px 0 20px}
+.chips span{font:500 12.5px Outfit;border:1px solid var(--line);background:rgba(19,17,28,.75);border-radius:999px;padding:5px 12px;color:var(--ink2)}
+h1{text-align:center;font:800 clamp(30px,6vw,52px)/1.06 Outfit;letter-spacing:-.035em;margin-bottom:12px}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--v2),var(--v));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:var(--ink2);max-width:46ch;margin:0 auto 30px;font-size:17px}
+
+.dlcard{max-width:460px;margin:0 auto;background:linear-gradient(var(--card),var(--card)) padding-box,
+        linear-gradient(140deg,var(--v2),var(--v3)) border-box;border:1px solid transparent;border-radius:24px;padding:20px}
+.dlcard .top{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.dlcard img{width:60px;height:60px;border-radius:18px}
+.dlcard b{display:block;font:600 16.5px Outfit}
+.dlcard .by{font-size:13.5px;color:var(--ink3)}
+.go{display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,var(--v2),var(--v) 55%,var(--v3));
+    color:#0a0613;font:700 17px Outfit;text-decoration:none;padding:16px;border-radius:15px}
+.alt{display:block;text-align:center;margin-top:10px;color:var(--ink3);font:500 13.5px Outfit;text-decoration:none}
+.facts{display:flex;margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.facts div{flex:1;text-align:center;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts span{display:block;font:500 10.5px Outfit;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.facts b{font:600 14.5px Outfit}
+
+/* ---- who's inside ---- */
+section{padding:44px 0}
+h2{font:700 clamp(21px,3.4vw,28px) Outfit;letter-spacing:-.03em;margin-bottom:5px}
+.lead{color:var(--ink2);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.c .ph{position:relative;aspect-ratio:1/1}
+.c .ph svg{position:absolute;inset:0;width:100%;height:100%}
+.c .cnt{position:absolute;left:9px;top:9px;background:rgba(8,7,13,.7);backdrop-filter:blur(6px);border-radius:999px;
+        font:600 11px Outfit;padding:3px 9px;color:var(--v2)}
+.c .b{padding:12px 13px 14px}
+.c h3{font:600 14.5px Outfit;margin-bottom:3px}
+.c p{font-size:12.5px;color:var(--ink3);line-height:1.45;margin-bottom:9px;min-height:36px}
+.c .tg{display:flex;gap:5px;flex-wrap:wrap}
+.c .tg i{font:500 10.5px Outfit;font-style:normal;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--ink2)}
+
+.rows{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px}
+.t b{display:block;font:600 15px Outfit;margin-bottom:5px}
+.t p{font-size:13.5px;color:var(--ink2);line-height:1.5}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+summary{font:600 15.5px Outfit;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+details p{color:var(--ink2);font-size:14.5px;margin-top:8px}
+footer{border-top:1px solid var(--line);padding:22px 0 50px;color:var(--ink3);font-size:13.5px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}.rows{grid-template-columns:1fr}
+  .wall{grid-template-columns:repeat(4,1fr);height:470px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="p1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d4bd8"/><stop offset="1" stop-color="#2a1b52"/></linearGradient>
+  <linearGradient id="p2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c0497f"/><stop offset="1" stop-color="#3d1536"/></linearGradient>
+  <linearGradient id="p3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7fb8"/><stop offset="1" stop-color="#132a44"/></linearGradient>
+  <linearGradient id="p4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8763a"/><stop offset="1" stop-color="#3a2415"/></linearGradient>
+  <linearGradient id="p5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fae8e"/><stop offset="1" stop-color="#11342c"/></linearGradient>
+  <linearGradient id="p6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b74ff"/><stop offset="1" stop-color="#241a4a"/></linearGradient>
+  <g id="fig"><circle cx="50" cy="38" r="17" fill="#fff" opacity=".26"/>
+    <path d="M14 100c0-21 16-33 36-33s36 12 36 33z" fill="#fff" opacity=".26"/></g>
+</defs></svg>
+
+<div class="bar"><div class="w"><b>PolyBuzz<i>APK</i></b>
+<nav><a class="on" href="#">Download</a><a href="#">What happened</a><a href="#">Alternatives</a></nav></div></div>
+
+<div class="hero">
+  <div class="wall">
+    <div class="p"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#p1)"/><use href="#fig"/></svg></div>
+    <div class="p"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#p2)"/><use href="#fig"/></svg></div>
+    <div class="p"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#p3)"/><use href="#fig"/></svg></div>
+    <div class="p"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#p4)"/><use href="#fig"/></svg></div>
+    <div class="p"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#p5)"/><use href="#fig"/></svg></div>
+    <div class="p"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#p6)"/><use href="#fig"/></svg></div>
+    <div class="p"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#p3)"/><use href="#fig"/></svg></div>
+    <div class="p"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#p6)"/><use href="#fig"/></svg></div>
+    <div class="p"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#p2)"/><use href="#fig"/></svg></div>
+    <div class="p"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#p5)"/><use href="#fig"/></svg></div>
+    <div class="p"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#p1)"/><use href="#fig"/></svg></div>
+    <div class="p"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#p4)"/><use href="#fig"/></svg></div>
+  </div>
+  <div class="fade"></div>
+  <div class="w">
+    <div class="chips"><span>Anime</span><span>Mafia</span><span>Fantasy</span><span>RPG</span><span>Sci-Fi</span><span>Movies &amp; TV</span><span>Horror</span></div>
+    <h1>20 million characters.<br><em>One file away.</em></h1>
+    <p class="sub">Google pulled the listing on 5 December. The app still works — only the install route broke.</p>
+    <div class="dlcard">
+      <div class="top"><img src="../public/img/polybuzz-icon.png" alt="">
+        <div><b>PolyBuzz: Live Your Story</b><span class="by">Cloud Whale Interactive · 2.3.10</span></div></div>
+      <a class="go" href="#">↓ Download XAPK · 192 MB</a>
+      <a class="alt" href="#">Older phone? Get the 32-bit build</a>
+      <div class="facts"><div><span>Android</span><b>7.0+</b></div><div><span>Updated</span><b>30 Nov</b></div>
+        <div><span>Signature</span><b style="color:var(--ok)">✓</b></div></div>
+    </div>
+  </div>
+</div>
+
+<main class="w">
+  <section>
+    <h2>Who is inside</h2>
+    <p class="lead">A few of the characters people are chatting with right now.</p>
+    <div class="grid">
+      <div class="c"><div class="ph"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#p6)"/><use href="#fig"/></svg><span class="cnt">4.8M</span></div>
+        <div class="b"><h3>Magic Academy</h3><p>Popular girls challenged you to a magic duel.</p><div class="tg"><i>Fantasy</i><i>Game</i></div></div></div>
+      <div class="c"><div class="ph"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#p3)"/><use href="#fig"/></svg><span class="cnt">2.9M</span></div>
+        <div class="b"><h3>Alvin — Nerd</h3><p>Guess who the nerd likes.</p><div class="tg"><i>Shy</i><i>Loyal</i></div></div></div>
+      <div class="c"><div class="ph"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#p5)"/><use href="#fig"/></svg><span class="cnt">247K</span></div>
+        <div class="b"><h3>Caroline</h3><p>Your Therian roommate at college.</p><div class="tg"><i>Cute</i><i>Caring</i></div></div></div>
+      <div class="c"><div class="ph"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#p4)"/><use href="#fig"/></svg><span class="cnt">6.5M</span></div>
+        <div class="b"><h3>Streamer Boyfriend</h3><p>He loves to show you off on stream.</p><div class="tg"><i>Celebrity</i><i>Romance</i></div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What you are downloading</h2>
+    <p class="lead">The original build. Not a mod.</p>
+    <div class="rows">
+      <div class="t"><b>Installs over your copy</b><p>The developer's signature is intact, so Android accepts it.</p></div>
+      <div class="t"><b>Your account is untouched</b><p>Coins and chat history come back on sign-in.</p></div>
+      <div class="t"><b>It is an XAPK</b><p>Four pieces in one file — use a split-APK installer.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details open><summary>Can I still download PolyBuzz?</summary><p>Yes, on Android. You install the file by hand.</p></details>
+    <details><summary>Will it install over my current copy?</summary><p>Yes — and that is the proof it is genuine.</p></details>
+  </section>
+</main>
+<footer class="w">polybuzzapk.com · Not affiliated with Cloud Whale Interactive Technology LLC.</footer>
+</body></html>

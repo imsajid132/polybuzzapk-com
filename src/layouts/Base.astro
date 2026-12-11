@@ -18,15 +18,6 @@ const { title, description, path, noindex, jsonLd } = Astro.props;
 <html lang="en">
   <head>
     <PageHead {title} {description} {path} {noindex} {jsonLd} />
-    <script is:inline>
-      /* Runs before paint so the page never flashes the wrong theme. Dark is
-         the default, so only a stored "light" has to be applied. */
-      try {
-        if (localStorage.getItem('theme') === 'light') {
-          document.documentElement.dataset.theme = 'light';
-        }
-      } catch (e) {}
-    </script>
   </head>
 
   <body>
@@ -37,26 +28,13 @@ const { title, description, path, noindex, jsonLd } = Astro.props;
     </main>
     <Footer />
 
-    <script is:inline>
-      document.querySelector('.themer')?.addEventListener('click', () => {
-        const light = document.documentElement.dataset.theme === 'light';
-        if (light) {
-          delete document.documentElement.dataset.theme;
-          localStorage.setItem('theme', 'dark');
-        } else {
-          document.documentElement.dataset.theme = 'light';
-          localStorage.setItem('theme', 'light');
-        }
-      });
-    </script>
-
     <style is:global>
       .skip {
         position: absolute;
         left: -9999px;
         top: 8px;
         padding: 10px 16px;
-        background: var(--btn-bg);
+        background: var(--accent);
         color: var(--btn-fg);
         border-radius: var(--r-sm);
         z-index: 100;

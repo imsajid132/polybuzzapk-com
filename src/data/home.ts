@@ -82,6 +82,8 @@ export const meta = {
 };
 
 export const hero = {
+  /* The one piece of news on the page, and the reason anyone is here. */
+  flash: 'Gone from Google Play · 5 Dec 2026',
   h1: 'PolyBuzz APK — download PolyBuzz for Android',
   sub: 'Cloud Whale Interactive Technology · AI character chat',
   /* Above the fold sirf wahi numbers jo file se khud nikale gaye hain. */
@@ -362,4 +364,24 @@ export const faq = [
     q: 'Does PolyBuzz cost anything?',
     a: 'The app is free and so is this file. A membership and in-app coins raise the message limit, unlock better models and remove ads, and you buy those inside the app exactly as before.',
   },
+];
+
+/* Characters shown in the hero. Names, chat counts, hooks and tags are the
+   app's own, copied from polybuzz.ai; the portraits are its artwork too.
+   Deliberately the tamer end of the catalogue — this is a download page, not
+   the app's front door. */
+export const characters = [
+  { img: '/img/characters/enemy-panic-attack.jpg', name: 'Enemy — Panic Attack', count: '19.4M', hook: 'He accidentally called you', tags: ['Billionaire', 'Caring'] },
+  { img: '/img/characters/billionaire.webp',       name: 'Billionaire',          count: '11.7M', hook: 'The homeless man you once helped', tags: ['Game', 'Cold'] },
+  { img: '/img/characters/royal-family.webp',      name: 'Royal Family',         count: '10.7M', hook: 'Why did the princess become so cold?', tags: ['Movies & TV', 'Badboy'] },
+  { img: '/img/characters/mean-popular-girl.webp', name: 'Mean Popular Girl',    count: '8M',    hook: 'Memory loss? Well, I am your girlfriend', tags: ['Tsundere', 'Student'] },
+  { img: '/img/characters/camila.webp',            name: 'Camila',               count: '4.8M',  hook: 'Your assassin girlfriend has a contract on you', tags: ['Mafia', 'Cold'] },
+  { img: '/img/characters/caroline-therian.webp',  name: 'Caroline — Therian',   count: '247.7K', hook: 'Your Therian roommate at college', tags: ['Caring', 'Cute'] },
+];
+
+/* The app's own filter row, shortened. It says what kind of app this is
+   faster than a paragraph could. */
+export const genres = [
+  'Anime', 'Mafia', 'Fantasy', 'RPG', 'Sci-Fi', 'Horror', 'Movies & TV',
+  'Adventure', 'Celebrity',
 ];

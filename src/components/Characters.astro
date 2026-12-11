@@ -1,0 +1,109 @@
+---
+/* Characters framed like trading cards: thick border, hard violet shadow,
+   chat count stamped in the corner. The middle card of the top row lifts, so
+   the set reads as a hand rather than a grid. */
+interface Character {
+  img: string;
+  name: string;
+  count: string;
+  hook: string;
+  tags: string[];
+}
+interface Props { items: Character[] }
+const { items } = Astro.props;
+---
+
+<ul class="fan">
+  {items.map((c) => (
+    <li class="tc">
+      <div class="tc__pic">
+        <img src={c.img} alt={`${c.name}, a PolyBuzz character`} width="400" height="400" loading="lazy" decoding="async" />
+        <span class="tc__count">{c.count}</span>
+      </div>
+      <div class="tc__b">
+        <h3>{c.name}</h3>
+        <p>{c.hook}</p>
+        <ul class="tc__tags">
+          {c.tags.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .fan {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .tc {
+    border: 3px solid var(--border);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: var(--lift);
+  }
+  /* One card out of the row, so it looks dealt rather than tiled. */
+  .tc:nth-child(2) {
+    transform: translateY(-14px);
+    border-color: var(--accent);
+    box-shadow: 6px 6px 0 rgb(169 139 255 / 45%);
+  }
+
+  .tc__pic { position: relative; }
+  .tc__pic img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+
+  .tc__count {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    background: var(--hot);
+    color: #15082e;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+  }
+
+  .tc__b { padding: 10px 11px 12px; }
+  .tc__b h3 {
+    font-size: 0.92rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 3px;
+  }
+  .tc__b p {
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--text-faint);
+    margin-bottom: 8px;
+    /* Two lines, so one long hook cannot make its card taller than the rest. */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .tc__tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+  .tc__tags li {
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border: 2px solid var(--border-sm);
+    border-radius: 5px;
+    padding: 1px 6px;
+  }
+
+  @media (max-width: 880px) {
+    .fan { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .tc:nth-child(2) { transform: none; }
+  }
+</style>

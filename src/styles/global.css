@@ -1,105 +1,88 @@
 /* ---------------------------------------------------------------------------
    PolyBuzz APK — one stylesheet, hand-written.
 
-   Dark is the default here, not an afterthought. The app itself is dark, the
-   people looking for it are mostly on a phone at night, and a white page would
-   be the first thing that felt wrong. Light mode is the override.
+   The look is taken from the app itself, not from a download-site template.
+   Four things carry it:
 
-   No web font is loaded. The system stack renders instantly and costs nothing,
-   which matters more on a page whose whole job is to get someone to a download.
+     1. The icon is a violet-to-periwinkle gradient on black. So the page is
+        black-violet, and that gradient appears in exactly two places — the
+        download button and the wordmark — which is why it still reads as
+        something when you see it.
+     2. Borders are 3px and shadows are hard violet offsets, never soft black
+        blur. Soft shadows and 1px grey hairlines are what made the first
+        draft read as a template.
+     3. Characters are the app's whole point, so they are framed like trading
+        cards: thick border, hard shadow, chat count stamped in the corner.
+     4. One hot pink, used only for things that are news — the Play Store
+        removal badge, a section number. Never for body text.
+
+   Dark only. A light version of this would be a different design, not this
+   one with the lamps turned up.
 --------------------------------------------------------------------------- */
 
 :root {
   /* Surfaces, darkest to lightest. */
-  --bg:        #0d0e13;
-  --surface:   #15171f;
-  --raised:    #1b1e28;
-  --border:    #272b38;
-  --border-sm: #1f2330;
+  --bg:        #0b0616;
+  --surface:   #170e2a;
+  --raised:    #1e1338;
+  --border:    #3a2566;
+  --border-sm: #2b1a4d;
 
-  /* Text. Checked against --surface, not against pure black. */
-  --text:       #edeff5;
-  --text-muted: #adb3c4;
-  --text-faint: #8a90a3;
+  /* Text, checked against --surface rather than against pure black. */
+  --text:       #f6f1ff;
+  --text-muted: #c2b4e2;
+  --text-faint: #9284bb;
 
-  /* One accent, used sparingly so it still means something. */
-  --accent:      #8f6dff;
-  --accent-lt:   #b49cff;
-  --accent-dark: #6a46e0;
-  --accent-tint: #1b1733;
+  /* The gradient, and the flat violets either side of it. */
+  --accent:      #a98bff;
+  --accent-lt:   #d9c9ff;
+  --accent-dark: #7a4ef0;
+  --accent-tint: #241545;
+  /* The dark end stops at #8b63f5 rather than #7a4ef0: the small print inside
+     the download button sits on it, and the darker violet put that line at
+     3.8:1, under the 4.5 it needs. */
+  --grad: linear-gradient(135deg, #d9c9ff, #a98bff 55%, #8b63f5);
 
-  --ok:        #3ddc97;
-  --ok-tint:   #0f2a22;
-  --warn:      #ffb648;
-  --warn-tint: #2b2113;
-  --bad:       #ff7a6b;
-  --bad-tint:  #2e1a18;
+  /* News only — the badge, a section number. Never body text. */
+  --hot:      #ff5fa8;
+  --hot-tint: #3a0f26;
+
+  --ok:        #43e3a5;
+  --ok-tint:   #0d2e23;
+  --warn:      #ffc266;
+  --warn-tint: #33240d;
+  --bad:       #ff7f8f;
+  --bad-tint:  #35141d;
 
   --link: var(--accent-lt);
 
-  /* The primary button gets its own pair rather than reusing --accent. White
-     on the bright violet is only 3.6:1; dark lettering on it is 5.3:1 and
-     looks more deliberate on a dark page. Light mode flips the pair. */
-  --btn-bg:       var(--accent);
-  --btn-bg-hover: var(--accent-lt);
-  --btn-fg:       #0d0e13;
+  /* Dark lettering on the gradient: 7:1 across the middle of it and 4.7:1 at
+     its dark end. White on the same gradient is 2.6:1 and would fail. */
+  --btn-fg: #15082e;
 
-  /* Chip lettering, where the colour IS the text. The raw --warn and --ok are
-     tuned to sit on a dark wash and go unreadable on a pale one. */
   --warn-text: var(--warn);
   --ok-text:   var(--ok);
 
-  --r-sm: 8px;
-  --r-md: 12px;
+  --r-sm: 9px;
+  --r-md: 14px;
   --r-lg: 18px;
   --r-pill: 999px;
 
+  /* Hard offset shadows in violet, the way the game-UI site used black. */
+  --lift:    5px 5px 0 rgb(122 78 240 / 32%);
+  --lift-lg: 7px 7px 0 rgb(122 78 240 / 38%);
+  --glow:    0 24px 54px -24px rgb(169 139 255 / 85%);
+
   --wrap: 1060px;
-  --header-h: 60px;
+  --header-h: 66px;
 
-  --shadow: 0 10px 30px rgb(0 0 0 / 35%);
-  --shadow-sm: 0 4px 14px rgb(0 0 0 / 25%);
-
-  --font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
-          'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --font: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+          Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Manrope', ui-sans-serif, system-ui,
+                  sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   color-scheme: dark;
-}
-
-[data-theme='light'] {
-  --bg:        #ffffff;
-  --surface:   #f7f8fb;
-  --raised:    #ffffff;
-  --border:    #e1e4ec;
-  --border-sm: #eceef4;
-
-  --text:       #14161d;
-  --text-muted: #4e5464;
-  --text-faint: #6b7183;
-
-  --accent:      #6a46e0;
-  --accent-lt:   #5a37d4;
-  --accent-dark: #4c2cbb;
-  --accent-tint: #f1edff;
-
-  --ok-tint:   #e8f8f1;
-  --warn-tint: #fff5e4;
-  --bad-tint:  #ffecea;
-
-  --link: var(--accent-lt);
-
-  --btn-bg:       #6a46e0;
-  --btn-bg-hover: #5331c9;
-  --btn-fg:       #ffffff;
-
-  --warn-text: #7a4f00;
-  --ok-text:   #0d6b48;
-
-  --shadow: 0 10px 30px rgb(20 22 29 / 8%);
-  --shadow-sm: 0 3px 10px rgb(20 22 29 / 6%);
-
-  color-scheme: light;
 }
 
 *,
@@ -115,6 +98,11 @@ html {
 body {
   margin: 0;
   background: var(--bg);
+  /* Two lamps off the top corners, so the page is not a flat black field. */
+  background-image:
+    radial-gradient(900px 440px at 14% -8%, rgb(169 139 255 / 18%), transparent 62%),
+    radial-gradient(760px 420px at 92% 2%, rgb(255 95 168 / 12%), transparent 62%);
+  background-repeat: no-repeat;
   color: var(--text);
   font-family: var(--font);
   font-size: 1.02rem;
@@ -128,7 +116,7 @@ a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2
 a:hover { color: var(--accent); }
 
 :focus-visible {
-  outline: 2px solid var(--accent-lt);
+  outline: 3px solid var(--accent-lt);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -142,26 +130,27 @@ a:hover { color: var(--accent); }
   padding-inline: 20px;
 }
 
-.body > * + * { margin-top: 2.8rem; }
+.body > * + * { margin-top: 3rem; }
 
 /* --- type --------------------------------------------------------------- */
 
 h1, h2, h3, h4 {
   margin: 0;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-family: var(--font-display);
+  font-weight: 800;
   text-wrap: balance;
 }
 
-h1 { font-size: clamp(1.9rem, 1.3rem + 2.6vw, 2.9rem); }
-h2 { font-size: clamp(1.45rem, 1.15rem + 1.3vw, 1.95rem); }
-h3 { font-size: 1.15rem; }
+h1 { font-size: clamp(2.05rem, 1.25rem + 3.6vw, 3.5rem); }
+h2 { font-size: clamp(1.55rem, 1.2rem + 1.6vw, 2.25rem); }
+h3 { font-size: 1.18rem; line-height: 1.25; }
 
 p { margin: 0; max-width: 70ch; }
 .prose > * + * { margin-top: 1rem; }
 .prose p { color: var(--text-muted); }
-.prose strong { color: var(--text); font-weight: 650; }
+.prose strong { color: var(--text); font-weight: 700; }
 
 .lede {
   font-size: 1.12rem;
@@ -170,16 +159,15 @@ p { margin: 0; max-width: 70ch; }
 }
 
 code {
-  /* Hash, package name aur fingerprint — inke andar todne ki koi jagah nahi
-     hoti, aur phone par ye poore page ko chauda kar dete hain. */
+  /* A hash has nowhere to break, and on a phone it drags the page wide. */
   overflow-wrap: anywhere;
-  padding: 0.12em 0.4em;
-  border-radius: 5px;
-  background: var(--raised);
-  border: 1px solid var(--border-sm);
+  padding: 0.14em 0.45em;
+  border-radius: 6px;
+  background: var(--accent-tint);
+  border: 1px solid var(--border);
   font-family: var(--font-mono);
-  font-size: 0.87em;
-  color: var(--text);
+  font-size: 0.86em;
+  color: var(--accent-lt);
 }
 
 /* --- buttons ------------------------------------------------------------ */
@@ -189,49 +177,68 @@ code {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 14px 24px;
-  border: 1px solid transparent;
+  padding: 15px 26px;
+  border: 3px solid transparent;
   border-radius: var(--r-md);
-  font-family: inherit;
-  font-size: 1.02rem;
-  font-weight: 600;
-  line-height: 1.2;          /* paragraph line-height leaves a button half empty */
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.15;        /* paragraph line-height leaves a button half empty */
   text-decoration: none;
   cursor: pointer;
-  transition: transform .08s, background-color .15s, border-color .15s;
+  transition: transform .08s, box-shadow .08s, border-color .15s;
 }
-.btn:active { transform: translateY(1px); }
 
+/* The chunky one. It sits on a hard violet ledge and sinks onto it when
+   pressed, the way a physical key does. */
 .btn--primary {
-  background: var(--btn-bg);
+  background: var(--grad);
+  border-color: var(--accent-lt);
   color: var(--btn-fg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 6px 0 #4b2aa6, var(--glow);
 }
-.btn--primary:hover { background: var(--btn-bg-hover); color: var(--btn-fg); }
+.btn--primary:hover { color: var(--btn-fg); }
+.btn--primary:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #4b2aa6;
+}
 
 .btn--ghost {
-  background: var(--raised);
+  background: rgb(30 19 56 / 70%);
   border-color: var(--border);
   color: var(--text);
 }
 .btn--ghost:hover { border-color: var(--accent); color: var(--text); }
+.btn--ghost:active { transform: translateY(2px); }
 
-.btn--lg { padding: 17px 30px; font-size: 1.1rem; }
+.btn--lg { padding: 19px 32px; font-size: 1.2rem; }
 .btn--block { width: 100%; }
+.btn small {
+  display: block;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0;
+  opacity: 0.78;
+  margin-top: 3px;
+}
 
 /* --- cards, callouts ---------------------------------------------------- */
 
 .card {
-  padding: 22px;
+  padding: 20px;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 3px solid var(--border);
   border-radius: var(--r-lg);
+  box-shadow: var(--lift);
 }
 
 .callout {
-  padding: 14px 16px;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
+  padding: 15px 18px;
+  border: 3px solid var(--border);
+  border-left-width: 6px;
+  border-left-color: var(--accent);
   border-radius: var(--r-md);
   background: var(--accent-tint);
   color: var(--text);
@@ -239,9 +246,9 @@ code {
 .callout--warn { border-left-color: var(--warn); background: var(--warn-tint); }
 .callout--bad  { border-left-color: var(--bad);  background: var(--bad-tint); }
 .callout--ok   { border-left-color: var(--ok);   background: var(--ok-tint); }
-.callout strong { color: inherit; font-weight: 700; }
+.callout strong { color: inherit; font-weight: 800; }
 
-.callouts { display: grid; gap: 0.7rem; margin-top: 1rem; max-width: 74ch; }
+.callouts { display: grid; gap: 0.75rem; margin-top: 1rem; max-width: 74ch; }
 
 /* --- chips -------------------------------------------------------------- */
 
@@ -251,27 +258,27 @@ code {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 12px;
-  border: 1px solid var(--border);
+  padding: 5px 13px;
+  border: 2px solid var(--border);
   border-radius: var(--r-pill);
-  background: var(--raised);
+  background: rgb(30 19 56 / 65%);
   color: var(--text-muted);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
-.chip--accent { border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent-lt); background: var(--accent-tint); }
-.chip--warn   { border-color: color-mix(in srgb, var(--warn) 45%, transparent);   color: var(--warn-text); background: var(--warn-tint); }
-.chip--ok     { border-color: color-mix(in srgb, var(--ok) 40%, transparent);     color: var(--ok-text);   background: var(--ok-tint); }
+.chip--accent { border-color: var(--accent); color: var(--accent-lt); background: var(--accent-tint); }
+.chip--warn   { border-color: var(--warn); color: var(--warn-text); background: var(--warn-tint); }
+.chip--ok     { border-color: var(--ok);   color: var(--ok-text);   background: var(--ok-tint); }
 
 /* --- sections ----------------------------------------------------------- */
 
-.section__head { margin-bottom: 1.1rem; }
-.section__head p { color: var(--text-muted); margin-top: 0.4rem; }
+.section__head { margin-bottom: 1.2rem; }
+.section__head p { color: var(--text-muted); margin-top: 0.45rem; }
 
 hr {
   border: 0;
-  border-top: 1px solid var(--border-sm);
+  border-top: 3px solid var(--border-sm);
   margin: 0;
 }
 
@@ -281,6 +288,22 @@ hr {
   color: var(--text-faint);
   font-size: 0.92rem;
   max-width: 68ch;
+}
+
+/* The news badge. Slightly off-level, because a perfectly level sticker is
+   the one thing that never looks stuck on. */
+.flash {
+  display: inline-block;
+  font-family: var(--font);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #15082e;
+  background: var(--hot);
+  padding: 6px 13px;
+  border-radius: 7px;
+  transform: rotate(-1.4deg);
 }
 
 .visually-hidden {
@@ -297,7 +320,5 @@ hr {
   * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
-/* Version code jaisi chhoti cheezein beech se na tooten. */
-.nw {
-  white-space: nowrap;
-}
+/* Small things like a version code should not break mid-way. */
+.nw { white-space: nowrap; }

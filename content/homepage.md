@@ -7,21 +7,35 @@
 
 ---
 
-`Version 2.3.10` · `30 November 2026` · `Android 7.0+` · `arm64 · XAPK` · `Not on Play Store`
+Gone from Google Play · 5 Dec 2026
 
 # PolyBuzz APK — download PolyBuzz for Android
 
 Cloud Whale Interactive Technology · AI character chat
+
+**Enemy — Panic Attack**  
+He accidentally called you
+
+**Billionaire**  
+The homeless man you once helped
+
+**Royal Family**  
+Why did the princess become so cold?
+
+**Mean Popular Girl**  
+Memory loss? Well, I am your girlfriend
+
+**Camila**  
+Your assassin girlfriend has a contract on you
+
+**Caroline — Therian**  
+Your Therian roommate at college
 
 Google removed the PolyBuzz listing from the Play Store on 5 December 2026. Apple removed the iPhone app seven weeks earlier, on 15 October. Neither company has explained the decision, and PolyBuzz has not published a statement about either removal.
 
 The service itself kept running. PolyBuzz stores your account, your characters and your chat history on its own servers, and the website still serves them to any browser. Only the Android install route broke.
 
 This page hosts version 2.3.10 — the same build the stores carried, with the developer’s own signature intact. We opened the file and read its manifest and signing block before publishing it, and every number below comes from that file rather than from another listing.
-
-Download PolyBuzz 2.3.10Version 2.3.10 · 192 MB · Android 7.0 and up
-
-SHA-256 b3d8f47e2419f68a8e7d4230975d5183a7ccb86bb58d34fba2c1f9fc1a1e0628
 
 No sign-up and no redirect pages. One click starts the file.
 

@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>3 — Marquee</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* 3 — MARQUEE. The page moves. Two rows of characters drift past each other
+   behind the headline, so the first impression is "there are thousands of
+   these". Everything else is calm and still by comparison. */
+:root{--bg:#07060c;--card:#120f1c;--line:#231f33;--ink:#f4f2fb;--ink2:#a8a3c2;--ink3:#6c6788;
+      --v:#8b74ff;--v2:#c7bdff;--v3:#6a4ff0;--ok:#4fdca2}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Sora,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+.bar .w{display:flex;align-items:center;height:64px;gap:12px}
+.bar b{font:600 16.5px;letter-spacing:-.02em}.bar b i{font-style:normal;color:var(--v2)}
+.bar nav{margin-left:auto;display:flex;gap:4px}
+.bar nav a{font:500 13.5px;color:var(--ink3);text-decoration:none;padding:7px 12px;border-radius:9px}
+.bar nav a.on{color:var(--ink);background:var(--card)}
+
+.mq{overflow:hidden;padding:5px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq ul{display:flex;gap:10px;list-style:none;padding:0;margin:0;width:max-content;animation:sl 42s linear infinite}
+.mq.r ul{animation-direction:reverse;animation-duration:52s}
+@keyframes sl{to{transform:translateX(-50%)}}
+.mq li{width:124px;flex:none;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);position:relative}
+.mq svg{display:block;width:100%;aspect-ratio:3/4}
+.mq em{position:absolute;left:6px;top:6px;font-style:normal;font:600 9.5px;background:rgba(7,6,12,.72);border-radius:99px;padding:2px 7px;color:var(--v2)}
+.mq b{display:block;font:500 10.5px;padding:6px 8px 8px;color:#cfcae6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(prefers-reduced-motion:reduce){.mq ul{animation:none}}
+
+.hero{text-align:center;padding:34px 0 46px}
+h1{font:700 clamp(30px,6vw,52px)/1.08 Sora;letter-spacing:-.04em;margin-bottom:14px}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--v2),var(--v));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--ink2);max-width:48ch;margin:0 auto 28px;font-size:17px}
+.go{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--v2),var(--v) 55%,var(--v3));
+  color:#0a0613;font:600 17px Sora;text-decoration:none;padding:17px 32px;border-radius:999px;
+  box-shadow:0 18px 44px -18px rgba(139,116,255,.95)}
+.alt{display:block;margin-top:13px;color:var(--ink3);font:500 13.5px;text-decoration:none}
+.appbit{display:inline-flex;align-items:center;gap:11px;margin-bottom:26px;border:1px solid var(--line);
+  background:var(--card);border-radius:999px;padding:7px 18px 7px 7px}
+.appbit img{width:34px;height:34px;border-radius:11px}
+.appbit span{font:500 13.5px;color:var(--ink2)}
+.facts{display:flex;justify-content:center;flex-wrap:wrap;gap:0;margin-top:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:16px 30px;border-right:1px solid var(--line);text-align:center}
+.facts div:last-child{border-right:0}
+.facts span{display:block;font:500 10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:3px}
+.facts b{font:600 16px}
+section{padding:40px 0}
+h2{font:600 clamp(21px,3.3vw,27px);letter-spacing:-.03em;margin-bottom:5px}
+.lead{color:var(--ink2);margin-bottom:18px}
+.rows{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.t b{display:block;font:600 15px;margin-bottom:5px}.t p{font-size:13.5px;color:var(--ink2);line-height:1.5}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+summary{font:600 15.5px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+details p{color:var(--ink2);font-size:14.5px;margin-top:8px}
+footer{border-top:1px solid var(--line);padding:22px 0 50px;color:var(--ink3);font-size:13.5px}
+@media(max-width:860px){.rows{grid-template-columns:1fr}.facts div{padding:14px 18px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="p1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d4bd8"/><stop offset="1" stop-color="#2a1b52"/></linearGradient>
+  <linearGradient id="p2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c0497f"/><stop offset="1" stop-color="#3d1536"/></linearGradient>
+  <linearGradient id="p3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7fb8"/><stop offset="1" stop-color="#132a44"/></linearGradient>
+  <linearGradient id="p4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8763a"/><stop offset="1" stop-color="#3a2415"/></linearGradient>
+  <linearGradient id="p5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fae8e"/><stop offset="1" stop-color="#11342c"/></linearGradient>
+  <linearGradient id="p6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b74ff"/><stop offset="1" stop-color="#241a4a"/></linearGradient>
+  <g id="fig"><circle cx="50" cy="38" r="17" fill="#fff" opacity=".26"/>
+    <path d="M14 100c0-21 16-33 36-33s36 12 36 33z" fill="#fff" opacity=".26"/></g>
+</defs></svg>
+<div class="bar"><div class="w"><b>PolyBuzz<i>APK</i></b>
+<nav><a class="on" href="#">Download</a><a href="#">What happened</a><a href="#">Alternatives</a></nav></div></div>
+
+<div class="mq"><ul>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p6)"/><use href="#fig"/></svg><em>4.8M</em><b>Magic Academy</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p2)"/><use href="#fig"/></svg><em>6.5M</em><b>Streamer BF</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p3)"/><use href="#fig"/></svg><em>2.9M</em><b>Alvin — Nerd</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p5)"/><use href="#fig"/></svg><em>247K</em><b>Caroline</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p4)"/><use href="#fig"/></svg><em>1.4M</em><b>Blake</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p1)"/><use href="#fig"/></svg><em>368K</em><b>Diego</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p6)"/><use href="#fig"/></svg><em>4.8M</em><b>Magic Academy</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p2)"/><use href="#fig"/></svg><em>6.5M</em><b>Streamer BF</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p3)"/><use href="#fig"/></svg><em>2.9M</em><b>Alvin — Nerd</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p5)"/><use href="#fig"/></svg><em>247K</em><b>Caroline</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p4)"/><use href="#fig"/></svg><em>1.4M</em><b>Blake</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p1)"/><use href="#fig"/></svg><em>368K</em><b>Diego</b></li>
+</ul></div>
+<div class="mq r"><ul>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p3)"/><use href="#fig"/></svg><em>1.3M</em><b>Hoshina</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p5)"/><use href="#fig"/></svg><em>181K</em><b>Alt Girl</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p1)"/><use href="#fig"/></svg><em>44.9K</em><b>Kim Ryul</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p4)"/><use href="#fig"/></svg><em>97.9K</em><b>Zane Mahen</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p6)"/><use href="#fig"/></svg><em>21.6K</em><b>Bikers</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p2)"/><use href="#fig"/></svg><em>4.1M</em><b>Hana Hibuki</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p3)"/><use href="#fig"/></svg><em>1.3M</em><b>Hoshina</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p5)"/><use href="#fig"/></svg><em>181K</em><b>Alt Girl</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p1)"/><use href="#fig"/></svg><em>44.9K</em><b>Kim Ryul</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p4)"/><use href="#fig"/></svg><em>97.9K</em><b>Zane Mahen</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p6)"/><use href="#fig"/></svg><em>21.6K</em><b>Bikers</b></li>
+  <li><svg viewBox="0 0 100 133"><rect width="100" height="133" fill="url(#p2)"/><use href="#fig"/></svg><em>4.1M</em><b>Hana Hibuki</b></li>
+</ul></div>
+
+<div class="w hero">
+  <h1>Every character you had.<br><em>Still one tap away.</em></h1>
+  <p class="sub">Google pulled the listing on 5 December. Nothing on your account changed — only the way in.</p>
+  <div class="appbit"><img src="../public/img/polybuzz-icon.png" alt=""><span>PolyBuzz 2.3.10 · XAPK · 192 MB</span></div><br>
+  <a class="go" href="#">↓ Download for Android</a>
+  <a class="alt" href="#">Older phone? Get the 32-bit build</a>
+  <div class="facts">
+    <div><span>Version</span><b>2.3.10</b></div><div><span>Android</span><b>7.0+</b></div>
+    <div><span>Updated</span><b>30 Nov</b></div><div><span>Signature</span><b style="color:var(--ok)">v2 + v3 ✓</b></div>
+  </div>
+</div>
+
+<main class="w">
+  <section><h2>What you are downloading</h2><p class="lead">The original build. Not a mod.</p>
+    <div class="rows">
+      <div class="t"><b>Installs over your copy</b><p>The developer's signature is intact, so Android accepts it.</p></div>
+      <div class="t"><b>Your account is untouched</b><p>Coins and chat history come back on sign-in.</p></div>
+      <div class="t"><b>It is an XAPK</b><p>Four pieces in one file — use a split-APK installer.</p></div>
+    </div></section>
+  <section><h2>Questions</h2>
+    <details open><summary>Can I still download PolyBuzz?</summary><p>Yes, on Android. You install the file by hand.</p></details>
+    <details><summary>Will it install over my current copy?</summary><p>Yes — and that is the proof it is genuine.</p></details></section>
+</main>
+<footer class="w">polybuzzapk.com · Not affiliated with Cloud Whale Interactive Technology LLC.</footer>
+</body></html>

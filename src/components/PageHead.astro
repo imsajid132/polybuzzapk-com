@@ -26,7 +26,16 @@ const canonical = new URL(path, Astro.site).href;
 <meta name="twitter:card" content="summary_large_image" />
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<meta name="theme-color" content="#0d0e13" />
+<meta name="theme-color" content="#0b0616" />
+
+<!-- Two faces: a display grotesque for headings, a plain one for reading.
+     Loaded from Google so the first paint is not blocked on our own host. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap"
+/>
 
 {
   jsonLd.map((block) => (

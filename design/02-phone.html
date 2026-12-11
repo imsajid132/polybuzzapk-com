@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>2 — Phone</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* 2 — PHONE. You see the app before you read about it: the headline on the
+   left, and on the right a phone showing the character grid as it actually
+   looks. The genre chips run under the fold like the app's own filter row. */
+:root{--bg:#0a0912;--card:#15131f;--line:#262235;--ink:#f3f1fa;--ink2:#a7a2c0;--ink3:#6e6989;
+      --v:#8b74ff;--v2:#c7bdff;--v3:#6a4ff0;--ok:#4fdca2}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:1080px;margin:0 auto;padding:0 22px}
+.bar .w{display:flex;align-items:center;height:66px;gap:12px}
+.bar b{font:800 17px;letter-spacing:-.025em}.bar b i{font-style:normal;color:var(--v2)}
+.bar nav{margin-left:auto;display:flex;gap:4px}
+.bar nav a{font:600 14px;color:var(--ink3);text-decoration:none;padding:7px 12px;border-radius:9px}
+.bar nav a.on{color:var(--ink);background:var(--card)}
+.hero{display:grid;grid-template-columns:1fr 330px;gap:40px;align-items:center;padding:26px 0 48px;position:relative}
+.hero::before{content:"";position:absolute;right:-12%;top:-30%;width:760px;height:760px;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,116,255,.22),transparent 62%);pointer-events:none}
+.tagline{display:inline-flex;align-items:center;gap:8px;font:600 12.5px;letter-spacing:.04em;color:var(--v2);
+  border:1px solid #352c62;background:rgba(139,116,255,.1);border-radius:999px;padding:6px 13px;margin-bottom:18px}
+h1{font:800 clamp(31px,5.6vw,50px)/1.05 'Plus Jakarta Sans';letter-spacing:-.04em;margin-bottom:14px}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--v2),var(--v));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--ink2);font-size:17.5px;max-width:44ch;margin-bottom:26px}
+.cta{display:flex;gap:11px;flex-wrap:wrap;align-items:center}
+.go{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--v2),var(--v) 55%,var(--v3));
+  color:#0a0613;font:700 16.5px;text-decoration:none;padding:16px 28px;border-radius:14px;
+  box-shadow:0 16px 38px -16px rgba(139,116,255,.9)}
+.go2{font:600 15px;color:var(--ink2);text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:15px 20px}
+.mini{display:flex;gap:22px;margin-top:22px;flex-wrap:wrap}
+.mini div span{display:block;font:600 10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3)}
+.mini div b{font:700 15.5px}
+/* phone */
+.phone{position:relative;border:9px solid #1d1a2b;border-radius:40px;background:#0d0b16;padding:14px 11px;
+  box-shadow:0 44px 90px -34px rgba(0,0,0,.95),0 0 0 1px #2b2740}
+.phone .nub{width:58px;height:5px;border-radius:9px;background:#272338;margin:0 auto 12px}
+.phone .srch{height:30px;border-radius:9px;background:#171424;margin-bottom:10px;display:flex;align-items:center;padding:0 10px;
+  font:500 11px;color:#5d5879}
+.phone .fil{display:flex;gap:5px;margin-bottom:10px;overflow:hidden}
+.phone .fil i{font:600 9.5px;font-style:normal;border-radius:6px;padding:3px 7px;background:#171424;color:#8b85a8;white-space:nowrap}
+.phone .fil i.on{background:var(--v);color:#0a0613}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pc{border-radius:11px;overflow:hidden;background:#171424;position:relative}
+.pc svg{display:block;width:100%;aspect-ratio:1/1}
+.pc em{position:absolute;left:5px;top:5px;font-style:normal;font:600 8.5px;background:rgba(8,7,13,.72);border-radius:99px;padding:2px 6px;color:var(--v2)}
+.pc b{display:block;font:600 10px;padding:6px 7px 7px;color:#d6d2ea}
+/* sections */
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 34px}
+.filters span{font:600 13px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--ink2);background:var(--card)}
+.filters span.on{background:var(--v);border-color:var(--v);color:#0a0613}
+section{padding:12px 0 40px}
+h2{font:700 clamp(21px,3.3vw,27px);letter-spacing:-.03em;margin-bottom:5px}
+.lead{color:var(--ink2);margin-bottom:18px}
+.rows{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.t b{display:block;font:700 15px;margin-bottom:5px}.t p{font-size:13.5px;color:var(--ink2);line-height:1.5}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+summary{font:700 15.5px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+details p{color:var(--ink2);font-size:14.5px;margin-top:8px}
+footer{border-top:1px solid var(--line);padding:22px 0 50px;color:var(--ink3);font-size:13.5px}
+@media(max-width:880px){.hero{grid-template-columns:1fr;gap:34px}.phone{max-width:300px;margin:0 auto}.rows{grid-template-columns:1fr}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="p1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d4bd8"/><stop offset="1" stop-color="#2a1b52"/></linearGradient>
+  <linearGradient id="p2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c0497f"/><stop offset="1" stop-color="#3d1536"/></linearGradient>
+  <linearGradient id="p3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7fb8"/><stop offset="1" stop-color="#132a44"/></linearGradient>
+  <linearGradient id="p4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8763a"/><stop offset="1" stop-color="#3a2415"/></linearGradient>
+  <linearGradient id="p5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fae8e"/><stop offset="1" stop-color="#11342c"/></linearGradient>
+  <linearGradient id="p6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b74ff"/><stop offset="1" stop-color="#241a4a"/></linearGradient>
+  <g id="fig"><circle cx="50" cy="38" r="17" fill="#fff" opacity=".26"/>
+    <path d="M14 100c0-21 16-33 36-33s36 12 36 33z" fill="#fff" opacity=".26"/></g>
+</defs></svg>
+<div class="bar"><div class="w"><b>PolyBuzz<i>APK</i></b>
+<nav><a class="on" href="#">Download</a><a href="#">What happened</a><a href="#">Alternatives</a></nav></div></div>
+
+<div class="w hero">
+  <div>
+    <span class="tagline">● Removed from Google Play — 5 Dec 2026</span>
+    <h1>Your characters are still there. <em>Just not on Play.</em></h1>
+    <p class="sub">The same build the stores carried, with the developer's signature intact.</p>
+    <div class="cta"><a class="go" href="#">↓ Download 2.3.10 · 192 MB</a><a class="go2" href="#">32-bit · 106 MB</a></div>
+    <div class="mini">
+      <div><span>Android</span><b>7.0 and up</b></div>
+      <div><span>Format</span><b>XAPK</b></div>
+      <div><span>Updated</span><b>30 Nov 2026</b></div>
+      <div><span>Signature</span><b style="color:var(--ok)">v2 + v3 ✓</b></div>
+    </div>
+  </div>
+  <div class="phone">
+    <div class="nub"></div>
+    <div class="srch">Search characters</div>
+    <div class="fil"><i class="on">For you</i><i>Anime</i><i>Mafia</i><i>RPG</i><i>Fantasy</i></div>
+    <div class="pg">
+      <div class="pc"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#p6)"/><use href="#fig"/></svg><em>4.8M</em><b>Magic Academy</b></div>
+      <div class="pc"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#p2)"/><use href="#fig"/></svg><em>6.5M</em><b>Streamer BF</b></div>
+      <div class="pc"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#p5)"/><use href="#fig"/></svg><em>247K</em><b>Caroline</b></div>
+      <div class="pc"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#p3)"/><use href="#fig"/></svg><em>2.9M</em><b>Alvin — Nerd</b></div>
+    </div>
+  </div>
+</div>
+
+<div class="w">
+  <div class="filters"><span class="on">All</span><span>Anime</span><span>Mafia</span><span>Fantasy</span><span>RPG</span><span>Sci-Fi</span><span>Horror</span><span>Movies &amp; TV</span><span>Adventure</span></div>
+</div>
+
+<main class="w">
+  <section><h2>What you are downloading</h2><p class="lead">The original build. Not a mod.</p>
+    <div class="rows">
+      <div class="t"><b>Installs over your copy</b><p>The developer's signature is intact, so Android accepts it.</p></div>
+      <div class="t"><b>Your account is untouched</b><p>Coins and chat history come back on sign-in.</p></div>
+      <div class="t"><b>It is an XAPK</b><p>Four pieces in one file — use a split-APK installer.</p></div>
+    </div></section>
+  <section><h2>Questions</h2>
+    <details open><summary>Can I still download PolyBuzz?</summary><p>Yes, on Android. You install the file by hand.</p></details>
+    <details><summary>Will it install over my current copy?</summary><p>Yes — and that is the proof it is genuine.</p></details></section>
+</main>
+<footer class="w">polybuzzapk.com · Not affiliated with Cloud Whale Interactive Technology LLC.</footer>
+</body></html>
