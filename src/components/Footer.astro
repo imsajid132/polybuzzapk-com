@@ -56,8 +56,12 @@ const year = new Date().getFullYear();
     grid-template-columns: 1.6fr 1fr 1fr;
     gap: 2rem;
   }
+  /* Stacking all three blocks made the footer 851px on a phone once the
+     links grew to a thumb's size. The two link lists sit side by side
+     instead, which puts the height back without shrinking the targets. */
   @media (max-width: 720px) {
-    .foot__in { grid-template-columns: 1fr; gap: 1.6rem; }
+    .foot__in { grid-template-columns: 1fr 1fr; gap: 1.6rem 1.2rem; }
+    .foot__col:first-child { grid-column: 1 / -1; }
   }
 
   .foot__brand { font-weight: 750; font-size: 1.05rem; letter-spacing: -0.02em; }
@@ -73,8 +77,23 @@ const year = new Date().getFullYear();
   }
 
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
-  ul a { color: var(--text-muted); text-decoration: none; font-size: 0.93rem; }
+  ul a {
+    display: inline-block;
+    /* A bare line box here is 21px, under the 24px a pointer target wants. */
+    padding-block: 3px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.93rem;
+  }
   ul a:hover { color: var(--text); text-decoration: underline; }
+
+  /* Anywhere a finger is doing the pointing — the same 1000px line the
+     download bar uses — the rows go to 45px and the gap between them goes,
+     so each target doubles without the column getting longer. */
+  @media (max-width: 1000px) {
+    ul { gap: 0; }
+    ul a { padding-block: 12px; }
+  }
 
   .foot__legal {
     margin-top: 2.4rem;

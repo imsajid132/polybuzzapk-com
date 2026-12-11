@@ -61,6 +61,12 @@ const { items } = Astro.props;
   }
   a:hover { color: var(--accent-lt); }
 
+  /* Wherever a finger is doing the pointing, the rows go to 44px. Above
+     that a mouse is precise enough and the two columns stay compact. */
+  @media (max-width: 1000px) {
+    a { padding: 11px 0; }
+  }
+
   .toc__n {
     color: var(--text-faint);
     font-family: var(--font-mono);
