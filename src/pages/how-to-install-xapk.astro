@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Toc from '../components/Toc.astro';
+import InstallDemo from '../components/InstallDemo.astro';
+import { howToInstall as c } from '../data/pages.ts';
+import { file } from '../data/home.ts';
+
+const toc = c.sections.map((s) => ({ id: s.id, label: s.title }));
+const crumbs = [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://polybuzzapk.com/' },
+  { '@type': 'ListItem', position: 2, name: 'How to install an XAPK file' },
+];
+
+/* The steps are a HowTo in Google's eyes, and the page is one of the few here
+   that genuinely is one. Only the four steps go in, worded as they read. */
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to install an XAPK file on Android',
+  totalTime: 'PT2M',
+  step: [
+    { '@type': 'HowToStep', position: 1, name: 'Install XAPK Installer', text: 'Install XAPK Installer from the Play Store. It is free, and a Play Store app needs no permission granted before it.' },
+    { '@type': 'HowToStep', position: 2, name: 'Download the XAPK', text: 'Download the XAPK file. It lands in your Downloads folder.' },
+    { '@type': 'HowToStep', position: 3, name: 'Open the file in the installer', text: 'Open XAPK Installer and pick the downloaded file from the list, rather than tapping the file itself.' },
+    { '@type': 'HowToStep', position: 4, name: 'Tap install', text: 'Tap install, and grant the installer permission when Android asks for it once.' },
+  ],
+};
+---
+
+<Base title={c.meta.title} description={c.meta.description} path="/how-to-install-xapk/"
+  jsonLd={[{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs }, howTo]}>
+  <div class="wrap head">
+    <h1>{c.h1}</h1>
+    <p class="lede">{c.lede}</p>
+  </div>
+
+  <div class="wrap body">
+    <Toc items={toc} />
+    {c.sections.map((s) => (
+      <section id={s.id}>
+        <div class="section__head"><h2>{s.title}</h2></div>
+        {s.demo && <InstallDemo />}
+        <div class="prose">
+          {s.body.map((p) => <p set:html={p} />)}
+        </div>
+        {s.callout && (
+          <div class="callouts">
+            <p class="callout callout--warn" set:html={s.callout} />
+          </div>
+        )}
+      </section>
+    ))}
+
+    <section id="get">
+      <div class="section__head"><h2>Get the file</h2></div>
+      <div class="prose">
+        <p>{`PolyBuzz ${file.version}, the original signed release of ${file.updated}, ${file.size}.`}</p>
+      </div>
+      <p><a class="btn btn--primary btn--lg" href="/">Go to the download</a></p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .head { padding-top: 3rem; }
+</style>

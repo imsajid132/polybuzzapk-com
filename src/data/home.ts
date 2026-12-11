@@ -97,8 +97,8 @@ export const hero = {
       '<strong>Tapping this file will not install it.</strong> Get the free ' +
       '<a href="' + PLAY_URL + '" rel="noopener">XAPK Installer</a> from the ' +
       'Play Store first, then open this file inside it.',
-    link: 'The two-minute version',
-    href: '#install',
+    link: 'How to install an XAPK file',
+    href: '/how-to-install-xapk/',
   },
   sub: 'Cloud Whale Interactive Technology · AI character chat',
   /* Above the fold sirf wahi numbers jo file se khud nikale gaye hain. */
