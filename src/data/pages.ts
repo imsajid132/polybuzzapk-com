@@ -224,70 +224,68 @@ export const legal = {
   },
 };
 
-/* The install guide gets its own page for two reasons. The homepage should
-   answer "where is the file" without turning into a manual, and "how to
-   install xapk" is a thing people search on its own, often before they have
-   picked a site to download from. */
+const PLAY_INSTALLER =
+  'https://play.google.com/store/apps/details?id=com.wuliang.xapkinstaller';
+
+/* The install guide gets its own page because "how to install xapk" is a
+   thing people search on its own, and because the homepage should answer
+   "where is the file" without turning into a manual.
+
+   Kept deliberately short. Somebody reading this is stuck mid-install with a
+   192 MB file already on their phone; they want the next tap, not an essay.
+   The errors section is the one part worth its length, because it is the part
+   a generic guide elsewhere cannot give - it names our file and our wrapper. */
 export const howToInstall = {
   meta: {
     title: 'How to Install an XAPK File on Android — Step by Step',
     description:
-      'An XAPK will not install by tapping it. Here is what an XAPK actually ' +
-      'is, the four steps that install one, and what each error message means.',
+      'An XAPK will not install by tapping it. Four steps, about two minutes, ' +
+      'and what each error message means.',
   },
   h1: 'How to install an XAPK file on Android',
   lede:
     'Tapping the file does nothing, and that is not a broken download. Four ' +
     'steps, about two minutes, and you only ever do the first one once.',
-  /* Some readers never get past the first screen, so the one link they
-     actually need sits in the opening block as well as in step one. */
   cta: {
     text: 'You need one free app from the Play Store, and nothing else:',
     label: 'Get XAPK Installer',
-    href: 'https://play.google.com/store/apps/details?id=com.wuliang.xapkinstaller',
+    href: PLAY_INSTALLER,
   },
+  /* Set this to a file under /public once there is a real screen recording
+     to show. Until then the section simply does not render - a placeholder
+     box saying "video coming" is worse than no box. */
+  video: null,
   sections: [
+    {
+      id: 'steps',
+      title: 'The four steps',
+      video: true,
+      body: [
+        '<strong>1. Install <a href="' + PLAY_INSTALLER + '" rel="noopener">XAPK Installer</a>.</strong> Free, from the Play Store, so nothing has to be allowed first.',
+        '<strong>2. Download our file.</strong> It lands in your Downloads folder.',
+        '<strong>3. Open XAPK Installer and pick the file there.</strong> Not by tapping the file itself — that is the step that fails.',
+        '<strong>4. Tap install.</strong> Android asks for permission once, the first time. Allow it and the install runs.',
+      ],
+      callout:
+        '<strong>Do not uninstall an older copy first.</strong> Installing over the top keeps your chats.',
+    },
     {
       id: 'why',
       title: 'Why tapping the file does nothing',
       body: [
-        'An <code>.apk</code> is one file holding one app, and Android installs it when you tap it. An <code>.xapk</code> is not a file format Android knows. It is a wrapper, invented by the sites that mirror apps, holding several APKs that have to go in together.',
-        'Our file holds four of them: a 161 MB base, a 37 MB split carrying the arm64 processor libraries, and two small splits for English text and screen resources. The base on its own contains no processor libraries at all, so even if you pulled it out and installed it, the app would close the moment you opened it.',
-        'This is why Android answers a tap with <strong>“Can’t open file”</strong> or <strong>“unsupported file type”</strong>. It is not refusing the app. It has been handed a wrapper it has no instructions for, and it is saying so.',
-      ],
-      callout:
-        'Nothing is wrong with your download, your phone or the file. Every site that mirrors this app hands you the same wrapper, because the developer publishes the app as a bundle and a bundle is what the mirrors receive.',
-    },
-    {
-      id: 'steps',
-      title: 'The four steps',
-      demo: true,
-      body: [
-        '<strong>1. Install <a href="https://play.google.com/store/apps/details?id=com.wuliang.xapkinstaller" rel="noopener">XAPK Installer</a>.</strong> It is free and it is on the Play Store, which matters: an app from the Play Store installs with one tap, so you never have to switch on “install unknown apps” just to get the tool itself.',
-        '<strong>2. Download our file</strong> if you have not already. It lands in your Downloads folder like anything else.',
-        '<strong>3. Open XAPK Installer and pick the file.</strong> It scans for XAPKs on its own, so our file is usually already listed when the app opens. Do not go back to the Files app and tap the file — that is the step that fails.',
-        '<strong>4. Tap install, and allow it when Android asks.</strong> Android asks once per installer, the first time that app tries to install something. Grant it and the install runs through.',
-      ],
-      callout:
-        '<strong>Do not uninstall an older copy first.</strong> Installing over the top keeps your chats and proves the signature matches the copy you already trusted. Uninstalling throws the local data away and tells you nothing.',
-    },
-    {
-      id: 'thirty-two',
-      title: 'If you took the 32-bit build',
-      body: [
-        'The 32-bit file is an <code>.apkm</code>, which is APKMirror’s wrapper rather than APKPure’s. XAPK Installer’s listing covers <code>.apk</code> and <code>.xapk</code> and says nothing about <code>.apkm</code>, so use <a href="https://f-droid.org/packages/com.aefyr.sai.fdroid/" rel="noopener">SAI</a> for that one instead. It reads both wrappers.',
-        'SAI is free and open source, but it comes from F-Droid rather than the Play Store, so you will have to allow your browser to install it before it will go in. That is the extra step, and it is the reason the 64-bit file is the one to take unless your phone is genuinely too old for it.',
+        'An <code>.apk</code> is one file holding one app. An <code>.xapk</code> is not an Android format at all — it is a wrapper holding several APKs that have to go in together. Ours holds four: the app, the arm64 processor libraries, and two small ones for text and screen resources.',
+        'So Android answers a tap with <strong>“Can’t open file”</strong>. It is not refusing the app; it has been handed a wrapper it has no instructions for. Every site that mirrors this app gives you the same thing, because the developer publishes it as a bundle.',
       ],
     },
     {
       id: 'errors',
-      title: 'What each error actually means',
+      title: 'What each error means',
       body: [
-        '<strong>“Can’t open file” or “unsupported file type.”</strong> You tapped the <code>.xapk</code> directly. Open it from inside the installer instead. This is the one almost everybody hits.',
-        '<strong>“App not installed.”</strong> Usually a copy of PolyBuzz from somewhere else is already on the phone, signed with a different key. Android will not install over it. Uninstall that copy and install again — and note that this one does cost you the local data, which is why it is worth checking where your existing copy came from before you start.',
-        '<strong>“There was a problem parsing the package.”</strong> The download did not finish. Check the size against the figure on the download page before blaming the file.',
-        '<strong>The install refuses on an older phone.</strong> That is the 64-bit build meeting a 32-bit processor. It refuses outright rather than installing something broken. Take the 32-bit file instead.',
-        '<strong>Play Protect warns you.</strong> Android shows that for anything installed outside the Play Store, including files that are perfectly genuine. It is a notice about where the file came from, not a finding about what is in it. Check the fingerprint on the download page if you want something firmer than a warning either way.',
+        '<strong>“Can’t open file” / “unsupported file type.”</strong> You tapped the <code>.xapk</code> directly. Open it from inside the installer.',
+        '<strong>“App not installed.”</strong> A copy from somewhere else is already on the phone, signed with a different key. Uninstall that one first — and yes, that costs you its local data.',
+        '<strong>“Problem parsing the package.”</strong> The download did not finish. Check the size against the download page.',
+        '<strong>It refuses on an older phone.</strong> That is the 64-bit build meeting a 32-bit processor. Take the 32-bit file instead — it is an <code>.apkm</code>, which XAPK Installer does not read, so use <a href="https://f-droid.org/packages/com.aefyr.sai.fdroid/" rel="noopener">SAI</a> for that one.',
+        '<strong>Play Protect warns you.</strong> It does that for anything installed outside the Play Store, genuine or not. It is a note about where the file came from, not about what is in it.',
       ],
     },
   ],

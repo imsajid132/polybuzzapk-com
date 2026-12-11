@@ -1,28 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
-import Toc from '../components/Toc.astro';
-import InstallDemo from '../components/InstallDemo.astro';
+import InstallVideo from '../components/InstallVideo.astro';
 import { howToInstall as c } from '../data/pages.ts';
 import { file } from '../data/home.ts';
 
-const toc = c.sections.map((s) => ({ id: s.id, label: s.title }));
 const crumbs = [
   { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://polybuzzapk.com/' },
   { '@type': 'ListItem', position: 2, name: 'How to install an XAPK file' },
 ];
 
-/* The steps are a HowTo in Google's eyes, and the page is one of the few here
-   that genuinely is one. Only the four steps go in, worded as they read. */
+/* Four steps is genuinely a HowTo, so it is marked up as one. The text here
+   matches what is on the page rather than a tidied-up version of it. */
 const howTo = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
   name: 'How to install an XAPK file on Android',
   totalTime: 'PT2M',
   step: [
-    { '@type': 'HowToStep', position: 1, name: 'Install XAPK Installer', text: 'Install XAPK Installer from the Play Store. It is free, and a Play Store app needs no permission granted before it.' },
+    { '@type': 'HowToStep', position: 1, name: 'Install XAPK Installer', text: 'Install XAPK Installer from the Play Store. It is free, and a Play Store app needs nothing allowed first.' },
     { '@type': 'HowToStep', position: 2, name: 'Download the XAPK', text: 'Download the XAPK file. It lands in your Downloads folder.' },
-    { '@type': 'HowToStep', position: 3, name: 'Open the file in the installer', text: 'Open XAPK Installer and pick the downloaded file from the list, rather than tapping the file itself.' },
-    { '@type': 'HowToStep', position: 4, name: 'Tap install', text: 'Tap install, and grant the installer permission when Android asks for it once.' },
+    { '@type': 'HowToStep', position: 3, name: 'Open the file in the installer', text: 'Open XAPK Installer and pick the downloaded file there, rather than tapping the file itself.' },
+    { '@type': 'HowToStep', position: 4, name: 'Tap install', text: 'Tap install and grant the permission Android asks for once.' },
   ],
 };
 ---
@@ -39,11 +37,12 @@ const howTo = {
   </div>
 
   <div class="wrap body">
-    <Toc items={toc} />
     {c.sections.map((s) => (
       <section id={s.id}>
         <div class="section__head"><h2>{s.title}</h2></div>
-        {s.demo && <InstallDemo />}
+        {s.video && c.video && (
+          <InstallVideo src={c.video.src} poster={c.video.poster} caption={c.video.caption} />
+        )}
         <div class="prose">
           {s.body.map((p) => <p set:html={p} />)}
         </div>
@@ -66,7 +65,11 @@ const howTo = {
 </Base>
 
 <style>
-  .head { padding-top: 3rem; }
+  /* The button here carries a hard 6px drop shadow, and with no space below
+     the opening block that shadow landed directly on the first heading. The
+     measured gap was 0. Other pages open with plain text, so they never
+     showed it. */
+  .head { padding-top: 3rem; padding-bottom: 2.6rem; }
 
   /* Sentence and button on one line where there is room, stacked where there
      is not, so the button never ends up orphaned on a phone. */
