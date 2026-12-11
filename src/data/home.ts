@@ -82,6 +82,18 @@ export const meta = {
 
 export const hero = {
   h1: 'Download PolyBuzz APK for Android',
+  /* Yeh note button ke theek neeche baithta hai. Install ke steps page par
+     pehle se mojood the, lekin neeche — user download daba kar, file tap kar
+     ke, "unsupported file" dekh kar chala jaata tha, steps tak pohanche
+     bagair. Isliye wo ek jumla ab button ke saath hai, section mein nahi. */
+  tapNote: {
+    text:
+      '<strong>Tapping this file will not install it.</strong> It is a split ' +
+      'bundle, so Android opens it through a split-APK installer rather than ' +
+      'on its own — one small free app, installed once.',
+    link: 'The two-minute version',
+    href: '#install',
+  },
   sub: 'Cloud Whale Interactive Technology · AI character chat',
   /* Above the fold sirf wahi numbers jo file se khud nikale gaye hain. */
   chips: [
@@ -225,6 +237,16 @@ export const sizes = {
 
 export const install = {
   title: 'How to install the PolyBuzz XAPK',
+  /* Steps padhne wale ke liye hain. Yeh unke liye hai jo padhte nahi —
+     teen tasveerein, teen chhote jumle. */
+  visual: {
+    h: 'The whole thing, in three taps',
+    panels: [
+      { n: '1', h: 'Install SAI', p: '4 MB, from F-Droid. This one taps to install.' },
+      { n: '2', h: 'Open our file inside it', p: 'Not by tapping the file itself.' },
+      { n: '3', h: 'Sign in', p: 'Your characters and chats come back.' },
+    ],
+  },
   lede: 'Five steps, and the third is the one people trip over. Android handles a split bundle differently from a normal APK.',
   steps: [
     {
@@ -240,7 +262,7 @@ export const install = {
     {
       icon: 'split',
       h: 'Open it with a split-APK installer',
-      p: 'Tapping an <code>.xapk</code> or an <code>.apkm</code> does nothing on stock Android, because the system expects a single APK and these archives hold several. Install any split-APK installer first, then open the file from inside it.',
+      p: 'Tapping an <code>.xapk</code> or an <code>.apkm</code> does nothing on stock Android, because the system expects a single APK and these archives hold several. Install <strong>SAI</strong> first: it is free, open source, about 4 MB, and lives on <a href="https://f-droid.org/packages/com.aefyr.sai.fdroid/" rel="noopener">F-Droid</a>. That one is an ordinary APK, so it goes in with a tap and needs nothing before it. The <strong>APKPure app</strong> does the same job if you already have it. Then open the downloaded file from inside whichever you chose.',
     },
     {
       icon: 'key',
