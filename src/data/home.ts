@@ -70,7 +70,8 @@ export const builds = {
     'The two files come from different mirrors, which package the same release differently, so the size gap tells you nothing about what is inside. Our copy of the 32-bit build measures exactly 110,712,364 bytes, the same 105.58 MB that APKMirror lists for it. The 32-bit build also carries 24 language packs where the other carries one. Both install through a split-APK installer rather than a tap.',
   ],
   note:
-    '<strong>Not sure which one you need?</strong> Take the 192 MB file first. If your phone is too old for it, the installer refuses it outright rather than installing something broken — then come back for this one.',
+    '<strong>Not sure which one you need?</strong> Take the 192 MB file first. If your phone is too old for it, the installer refuses it outright rather than installing something broken — then come back for this one. ' +
+    'One difference matters when you install: this 32-bit file is an <code>.apkm</code> rather than an <code>.xapk</code>, and XAPK Installer does not read that wrapper. For this build use <a href="https://f-droid.org/packages/com.aefyr.sai.fdroid/" rel="noopener">SAI</a> instead, which reads both.',
 };
 
 export const meta = {
@@ -80,6 +81,11 @@ export const meta = {
     'to install it on Android and the hash to check it against.',
 };
 
+/* Play Store se aata hai, isliye user ko "unknown sources" wala qadam
+   bilkul nahi karna parta — wahi qadam tha jahan log ruk jaate the. */
+const PLAY_URL =
+  'https://play.google.com/store/apps/details?id=com.wuliang.xapkinstaller';
+
 export const hero = {
   h1: 'Download PolyBuzz APK for Android',
   /* Yeh note button ke theek neeche baithta hai. Install ke steps page par
@@ -88,9 +94,9 @@ export const hero = {
      bagair. Isliye wo ek jumla ab button ke saath hai, section mein nahi. */
   tapNote: {
     text:
-      '<strong>Tapping this file will not install it.</strong> It is a split ' +
-      'bundle, so Android opens it through a split-APK installer rather than ' +
-      'on its own — one small free app, installed once.',
+      '<strong>Tapping this file will not install it.</strong> Get the free ' +
+      '<a href="' + PLAY_URL + '" rel="noopener">XAPK Installer</a> from the ' +
+      'Play Store first, then open this file inside it.',
     link: 'The two-minute version',
     href: '#install',
   },
@@ -242,9 +248,9 @@ export const install = {
   visual: {
     h: 'The whole thing, in three taps',
     panels: [
-      { n: '1', h: 'Install SAI', p: '4 MB, from F-Droid. This one taps to install.' },
-      { n: '2', h: 'Open our file inside it', p: 'Not by tapping the file itself.' },
-      { n: '3', h: 'Sign in', p: 'Your characters and chats come back.' },
+      { n: '1', h: 'Get XAPK Installer', p: 'Free, from the Play Store.' },
+      { n: '2', h: 'Pick our file in it', p: 'The one you just downloaded.' },
+      { n: '3', h: 'Tap install', p: 'Then sign in. Your chats come back.' },
     ],
   },
   lede: 'Five steps, and the third is the one people trip over. Android handles a split bundle differently from a normal APK.',
@@ -261,8 +267,8 @@ export const install = {
     },
     {
       icon: 'split',
-      h: 'Open it with a split-APK installer',
-      p: 'Tapping an <code>.xapk</code> or an <code>.apkm</code> does nothing on stock Android, because the system expects a single APK and these archives hold several. Install <strong>SAI</strong> first: it is free, open source, about 4 MB, and lives on <a href="https://f-droid.org/packages/com.aefyr.sai.fdroid/" rel="noopener">F-Droid</a>. That one is an ordinary APK, so it goes in with a tap and needs nothing before it. The <strong>APKPure app</strong> does the same job if you already have it. Then open the downloaded file from inside whichever you chose.',
+      h: 'Open it with XAPK Installer',
+      p: 'Tapping the file does nothing, because Android expects one APK and this is several of them in a wrapper. Install <a href="' + PLAY_URL + '" rel="noopener"><strong>XAPK Installer</strong></a> from the Play Store — it is free, and coming from the Play Store means there is nothing to allow first. Open it, pick the file you just downloaded, and tap install.',
     },
     {
       icon: 'key',
