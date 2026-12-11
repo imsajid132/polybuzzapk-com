@@ -251,10 +251,15 @@ export const howToInstall = {
     label: 'Get XAPK Installer',
     href: PLAY_INSTALLER,
   },
-  /* Set this to a file under /public once there is a real screen recording
-     to show. Until then the section simply does not render - a placeholder
-     box saying "video coming" is worse than no box. */
-  video: null,
+  /* The owner's own screenshots, taken on his phone during a real install,
+     cut together into one clip. Nothing here is a mock-up or a drawing.
+     His profile photo was in the corner of the first shot and is painted
+     over - it is his face and it has no business on a public page. */
+  video: {
+    src: '/install-xapk.mp4',
+    poster: '/install-xapk.jpg',
+    caption: 'A real install, on a real phone. 15 seconds.',
+  },
   sections: [
     {
       id: 'steps',

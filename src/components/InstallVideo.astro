@@ -1,10 +1,10 @@
 ---
-/* A real screen recording of the install, when there is one.
+/* The install, shown rather than described.
  *
  * There is no drawn stand-in here on purpose. A diagram of a phone is not
  * what somebody mid-install wants, and a box saying "video coming soon" is
- * worse than nothing. Until a real recording exists this renders nothing at
- * all and the written steps carry the page.
+ * worse than nothing. With no file set this renders nothing at all and the
+ * written steps carry the page.
  *
  * `src` is a file under /public. `poster` is the first frame, so the page
  * does not sit on a black rectangle while the video loads.
@@ -22,7 +22,7 @@ const { src, poster, caption } = Astro.props;
     muted
     loop
     preload="none"
-    aria-label="Screen recording of the install, start to finish"
+    aria-label="The install step by step, from screenshots taken during a real install"
   ></video>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
@@ -30,11 +30,14 @@ const { src, poster, caption } = Astro.props;
 <style>
   .vid { margin: 0 0 1.6rem; display: grid; justify-items: center; gap: 0.6rem; }
 
-  /* A phone recording is portrait, so it is capped by height rather than
-     width — left alone it would be taller than the screen it plays on. */
+  /* The clip is portrait, so height is what binds, not width: at full
+     content width on a 375px phone it works out 814px tall, which is the
+     whole viewport and would push the controls off the bottom. 72vh keeps
+     the controls on screen, and the native fullscreen button is there for
+     anyone who wants to read the small print in a screenshot. */
   .vid video {
     max-width: 100%;
-    max-height: 62vh;
+    max-height: 72vh;
     border: 3px solid var(--border);
     border-radius: var(--r-md);
     background: #000;
