@@ -375,19 +375,20 @@ export const faq = [
   },
 ];
 
-/* Characters shown in the hero. The names and the chat counts are the app's
-   own and identify what is actually inside it; the one-line descriptions are
-   ours. The portraits are drawn for this site (see Portrait.astro) rather than
-   lifted from PolyBuzz — their character art is somebody's copyright, and a
-   download page is not the place to borrow it.
-   Deliberately the tamer end of the catalogue. */
+/* The six most-chatted characters we could verify on polybuzz.ai today, with
+   their own names and chat counts — those identify what is in the app. The
+   one-line descriptions are ours. The portraits are PolyBuzz's artwork, used
+   here at the owner's request; see Portrait.astro for the drawn alternative,
+   which the phone in the rail still uses.
+   The single most-chatted listing is cruder than anything a download page
+   should open with, so it is not here. These are the tamest of the top. */
 export const characters = [
-  { kind: 'assassin',    name: 'Enemy — Panic Attack', count: '19.4M',  hook: 'A rival calls you by mistake and cannot hang up', tags: ['Billionaire', 'Caring'] },
-  { kind: 'billionaire', name: 'Billionaire',          count: '11.7M',  hook: 'The man you once helped turns out to own the building', tags: ['Game', 'Cold'] },
-  { kind: 'royal',       name: 'Royal Family',         count: '10.7M',  hook: 'Palace politics, and a princess who has gone quiet', tags: ['Movies & TV', 'Badboy'] },
-  { kind: 'student',     name: 'Mean Popular Girl',    count: '8M',     hook: 'The queen of the school has decided you are hers', tags: ['Tsundere', 'Student'] },
-  { kind: 'mafia',       name: 'Camila',               count: '4.8M',   hook: 'A contract killer with a contract on you', tags: ['Mafia', 'Cold'] },
-  { kind: 'therian',     name: 'Caroline — Therian',   count: '247.7K', hook: 'Your college roommate, and her other self', tags: ['Caring', 'Cute'] },
+  { img: '/img/characters/streamer-boyfriend.webp', name: 'Streamer Boyfriend', count: '6.5M',   hook: 'He keeps swinging the camera round to you mid-stream', tags: ['Celebrity', 'Romance'] },
+  { img: '/img/characters/cole.webp',               name: 'Cole',               count: '5.1M',   hook: 'Your enemy walks in while you are on a call with friends', tags: [] },
+  { img: '/img/characters/aksa.webp',               name: 'Aksa Dirgantara',    count: '2M',     hook: 'A marriage gone quiet, and nobody will say why', tags: ['OC', 'Cold'] },
+  { img: '/img/characters/popular-girl.webp',       name: 'The Popular Girl',   count: '1.3M',   hook: 'The loudest girl in school has picked you out', tags: ['Movies & TV', 'Student'] },
+  { img: '/img/characters/reiko.webp',              name: 'Reiko',              count: '1.2M',   hook: 'You were petting your pet. Then you were not.', tags: ['Non-human', 'Caring'] },
+  { img: '/img/characters/minny.webp',              name: 'Minny',              count: '632.8K', hook: 'A girlfriend who loves you and is cross about it', tags: ['OC', 'Tomboy'] },
 ];
 
 export const genres = [

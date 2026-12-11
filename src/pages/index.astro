@@ -267,6 +267,13 @@ const jsonLd = [
   .hero__sub { color: var(--text-muted); font-size: 1.05rem; }
 
   .hero__cta { display: grid; gap: 10px; max-width: 26rem; }
+
+  /* Side by side, the file line broke mid-token ("arm64-\u2060v8a" across two
+     lines) and took the label with it. Stacked, neither can. */
+  .hero__cta .btn--primary {
+    flex-direction: column;
+    gap: 4px;
+  }
   .hero__badges { margin-top: 1.1rem; }
 
   /* The app's own filter row, flattened into a statement. These are not

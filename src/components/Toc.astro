@@ -21,6 +21,9 @@ const { items } = Astro.props;
 
 <style>
   .toc {
+    /* The hard shadow drops 5px. Without clearance it lands on whatever
+       heading comes next, which is exactly what it was doing. */
+    margin-bottom: 2.3rem;
     padding: 20px 22px;
     background: var(--surface);
     border: 3px solid var(--border);

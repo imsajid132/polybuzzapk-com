@@ -1,10 +1,9 @@
 ---
-import Portrait from './Portrait.astro';
 /* Characters framed like trading cards: thick border, hard violet shadow,
    chat count stamped in the corner. The middle card of the top row lifts, so
    the set reads as a hand rather than a grid. */
 interface Character {
-  kind: string;
+  img: string;
   name: string;
   count: string;
   hook: string;
@@ -18,15 +17,17 @@ const { items } = Astro.props;
   {items.map((c) => (
     <li class="tc">
       <div class="tc__pic">
-        <Portrait kind={c.kind} />
+        <img src={c.img} width="400" height="400" loading="lazy" decoding="async" alt="" />
         <span class="tc__count">{c.count}</span>
       </div>
-      <div class="tc__b">
+      <div class:list={['tc__b', { 'tc__b--bare': !c.tags.length }]}>
         <h3>{c.name}</h3>
         <p>{c.hook}</p>
-        <ul class="tc__tags">
-          {c.tags.map((t) => <li>{t}</li>)}
-        </ul>
+        {c.tags.length > 0 && (
+          <ul class="tc__tags">
+            {c.tags.map((t) => <li>{t}</li>)}
+          </ul>
+        )}
       </div>
     </li>
   ))}
@@ -39,10 +40,13 @@ const { items } = Astro.props;
     padding: 0;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 1fr;      /* rows were 311px and 292px, so the grid read as ragged */
     gap: 12px;
   }
 
   .tc {
+    display: flex;
+    flex-direction: column;
     border: 3px solid var(--border);
     border-radius: var(--r-lg);
     overflow: hidden;
@@ -57,7 +61,7 @@ const { items } = Astro.props;
   }
 
   .tc__pic { position: relative; }
-  .tc__pic :global(svg) { width: 100%; aspect-ratio: 1 / 1; }
+  .tc__pic img { width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
 
   .tc__count {
     position: absolute;
@@ -72,7 +76,7 @@ const { items } = Astro.props;
     letter-spacing: 0.03em;
   }
 
-  .tc__b { padding: 10px 11px 12px; }
+  .tc__b { padding: 10px 11px 12px; flex: 1; display: flex; flex-direction: column; }
   .tc__b h3 {
     font-size: 0.92rem;
     font-weight: 800;
@@ -90,6 +94,10 @@ const { items } = Astro.props;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+
+  /* Not every listing carries genre tags. Where one does not, the hook takes
+     the room the chips would have had rather than leaving a hole. */
+  .tc__b--bare p { -webkit-line-clamp: 4; margin-bottom: 0; }
 
   .tc__tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
   .tc__tags li {
