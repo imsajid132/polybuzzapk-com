@@ -112,6 +112,9 @@ export const toc = [
   { id: 'file-size', label: 'Why sizes differ everywhere' },
   { id: 'install', label: 'How to install it' },
   { id: 'verify', label: 'Check the file is genuine' },
+  { id: 'permissions', label: 'What it asks your phone for' },
+  { id: 'account', label: 'Account, chats and membership' },
+  { id: 'updates', label: 'Keeping it up to date' },
   { id: 'about-app', label: 'What PolyBuzz does' },
   { id: 'versions', label: 'Version history' },
   { id: 'alternatives', label: 'Alternatives' },
@@ -219,22 +222,27 @@ export const install = {
   lede: 'Five steps, and the third is the one people trip over. Android handles a split bundle differently from a normal APK.',
   steps: [
     {
+      icon: 'chip',
       h: 'Check your phone is 64-bit',
       p: 'The file in the button above carries arm64-v8a libraries only, and practically every Android phone sold since 2016 qualifies. If yours predates that, download the 32-bit build instead — the steps below apply to it unchanged.',
     },
     {
+      icon: 'down',
       h: 'Download the file',
       p: 'Use the button above. A 192 MB download takes a minute or two on a decent connection and lands in your Downloads folder.',
     },
     {
+      icon: 'split',
       h: 'Open it with a split-APK installer',
       p: 'Tapping an <code>.xapk</code> or an <code>.apkm</code> does nothing on stock Android, because the system expects a single APK and these archives hold several. Install any split-APK installer first, then open the file from inside it.',
     },
     {
+      icon: 'key',
       h: 'Allow installs from that app',
       p: 'Android asks once, the first time an app tries to install something. Tap <strong>Settings</strong> and grant the permission to the installer you just used.',
     },
     {
+      icon: 'user',
       h: 'Sign in',
       p: 'Use the same account as before. Your characters, chats and membership come back from the server within seconds.',
     },
@@ -366,22 +374,79 @@ export const faq = [
   },
 ];
 
-/* Characters shown in the hero. Names, chat counts, hooks and tags are the
-   app's own, copied from polybuzz.ai; the portraits are its artwork too.
-   Deliberately the tamer end of the catalogue — this is a download page, not
-   the app's front door. */
+/* Characters shown in the hero. The names and the chat counts are the app's
+   own and identify what is actually inside it; the one-line descriptions are
+   ours. The portraits are drawn for this site (see Portrait.astro) rather than
+   lifted from PolyBuzz — their character art is somebody's copyright, and a
+   download page is not the place to borrow it.
+   Deliberately the tamer end of the catalogue. */
 export const characters = [
-  { img: '/img/characters/enemy-panic-attack.jpg', name: 'Enemy — Panic Attack', count: '19.4M', hook: 'He accidentally called you', tags: ['Billionaire', 'Caring'] },
-  { img: '/img/characters/billionaire.webp',       name: 'Billionaire',          count: '11.7M', hook: 'The homeless man you once helped', tags: ['Game', 'Cold'] },
-  { img: '/img/characters/royal-family.webp',      name: 'Royal Family',         count: '10.7M', hook: 'Why did the princess become so cold?', tags: ['Movies & TV', 'Badboy'] },
-  { img: '/img/characters/mean-popular-girl.webp', name: 'Mean Popular Girl',    count: '8M',    hook: 'Memory loss? Well, I am your girlfriend', tags: ['Tsundere', 'Student'] },
-  { img: '/img/characters/camila.webp',            name: 'Camila',               count: '4.8M',  hook: 'Your assassin girlfriend has a contract on you', tags: ['Mafia', 'Cold'] },
-  { img: '/img/characters/caroline-therian.webp',  name: 'Caroline — Therian',   count: '247.7K', hook: 'Your Therian roommate at college', tags: ['Caring', 'Cute'] },
+  { kind: 'assassin',    name: 'Enemy — Panic Attack', count: '19.4M',  hook: 'A rival calls you by mistake and cannot hang up', tags: ['Billionaire', 'Caring'] },
+  { kind: 'billionaire', name: 'Billionaire',          count: '11.7M',  hook: 'The man you once helped turns out to own the building', tags: ['Game', 'Cold'] },
+  { kind: 'royal',       name: 'Royal Family',         count: '10.7M',  hook: 'Palace politics, and a princess who has gone quiet', tags: ['Movies & TV', 'Badboy'] },
+  { kind: 'student',     name: 'Mean Popular Girl',    count: '8M',     hook: 'The queen of the school has decided you are hers', tags: ['Tsundere', 'Student'] },
+  { kind: 'mafia',       name: 'Camila',               count: '4.8M',   hook: 'A contract killer with a contract on you', tags: ['Mafia', 'Cold'] },
+  { kind: 'therian',     name: 'Caroline — Therian',   count: '247.7K', hook: 'Your college roommate, and her other self', tags: ['Caring', 'Cute'] },
 ];
 
-/* The app's own filter row, shortened. It says what kind of app this is
-   faster than a paragraph could. */
 export const genres = [
   'Anime', 'Mafia', 'Fantasy', 'RPG', 'Sci-Fi', 'Horror', 'Movies & TV',
   'Adventure', 'Celebrity',
 ];
+
+/* --- Three things no page that ranks for "polybuzz apk" currently answers.
+   The permission list below was read out of the base APK inside the file this
+   page serves, with a parser written for the job — not copied from a store
+   listing. Store listings disagree with each other and with the file. --- */
+
+export const permissions = {
+  title: 'What the app asks your phone for',
+  lede: 'Sixty permissions are declared in the manifest. That number sounds worse than it is, and the breakdown is the point.',
+  head: ['Permission', 'What it would be for', 'Can you refuse it?'],
+  rows: [
+    ['Camera', 'Taking a picture for a profile or a character.', 'Yes — denied until you tap Allow'],
+    ['Microphone', 'Voice messages and the voice feature.', 'Yes — denied until you tap Allow'],
+    ['Location <span class="nw">· fine and coarse</span>', 'Nothing in the app’s own feature list needs this. Advertising and analytics libraries routinely ask for it.', 'Yes — denied until you tap Allow'],
+    ['Phone state', 'Advertising and crash-reporting kits use it to tell one device from another.', 'Yes — denied until you tap Allow'],
+    ['Storage <span class="nw">· read and write</span>', 'Picking and saving images.', 'Yes, on Android 12 and below'],
+    ['Notifications', 'Replies arriving while the app is closed.', 'Yes, on Android 13 and up'],
+  ],
+  body: [
+    'Those six are the whole of what Android will ever put to you as a question. Everything else is granted at install time and cannot be switched off individually — which is exactly why it is worth knowing how ordinary the rest of the list is.',
+    '<strong>Seventeen of the sixty are the same thing seventeen times.</strong> One notification-badge library asks Samsung, Huawei, HTC, Sony, Oppo, and four other launchers, separately, for permission to put an unread dot on the app icon. Each phone maker invented its own, so the library asks them all.',
+    '<strong>Five are advertising.</strong> Google’s advertising ID and the four newer Privacy Sandbox entries that replace it. <strong>Four more need a trip to Settings</strong> rather than a tap: drawing over other apps, changing system settings, usage access, and exact alarms. Android does not grant any of those from an install.',
+    'One entry, <code>INSTALL_GRANT_RUNTIME_PERMISSIONS</code>, is reserved for apps signed by the device manufacturer. A sideloaded app never receives it, so it sits in the manifest doing nothing at all.',
+    '<strong>Declared is not the same as used.</strong> A permission in a manifest is a request Android may put to you later, usually because a bundled library wanted the option. The six in the table are denied by default, every time, until you say otherwise.',
+  ],
+};
+
+export const account = {
+  title: 'Your account, your chats, and anything you paid for',
+  lede: 'The short version: none of it was ever on your phone.',
+  points: [
+    {
+      h: 'Chats and characters',
+      p: 'They sit on PolyBuzz’s servers against your login, not in the app. Sign in from this build, from an older copy, or from the website, and the same history loads.',
+    },
+    {
+      h: 'Signing in',
+      p: 'The same email or the same Google account as before. A store removing a listing does not close an account — nothing changed on PolyBuzz’s side on 5 December.',
+    },
+    {
+      h: 'Anything you paid for',
+      p: 'If you subscribed through Google Play, Play is the only thing that can tell you whether it is still renewing. Open the Play Store, then <strong>Payments and subscriptions</strong>. If you paid on the website, manage it there.',
+    },
+  ],
+  callout:
+    '<strong>We have not tested buying anything from a sideloaded copy, so we are not going to tell you it works.</strong> If a paid membership matters to you, check Play before you uninstall anything.',
+};
+
+export const updates = {
+  title: 'Keeping a sideloaded copy up to date',
+  body: [
+    'Google Play updates the apps it lists. It no longer lists this one, so nothing is going to update it for you. A sideloaded app stays on the version you installed until you install a newer one yourself.',
+    'That is less fragile than it sounds. Android installs a newer build straight over the old one and keeps your local data, on one condition: the new file has to carry the same signing certificate. That is the fingerprint printed in the file details above — compare it against anything claiming to be a PolyBuzz update before you install it.',
+    'A file that <em>refuses</em> to install over your existing copy has told you something useful for free. It was signed by somebody else.',
+    'This page carries 2.3.10. If a newer build appears and reaches us with the signature intact, this page gets it, and the fingerprint above will not have moved.',
+  ],
+};

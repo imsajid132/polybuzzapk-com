@@ -13,23 +13,17 @@ Gone from Google Play · 5 Dec 2026
 
 Cloud Whale Interactive Technology · AI character chat
 
-**Enemy — Panic Attack**  
-He accidentally called you
+19.4MEnemy — Panic AttackA rival calls you by mistake and cannot hang up
 
-**Billionaire**  
-The homeless man you once helped
+11.7MBillionaireThe man you once helped turns out to own the building
 
-**Royal Family**  
-Why did the princess become so cold?
+10.7MRoyal FamilyPalace politics, and a princess who has gone quiet
 
-**Mean Popular Girl**  
-Memory loss? Well, I am your girlfriend
+8MMean Popular GirlThe queen of the school has decided you are hers
 
-**Camila**  
-Your assassin girlfriend has a contract on you
+4.8MCamilaA contract killer with a contract on you
 
-**Caroline — Therian**  
-Your Therian roommate at college
+247.7KCaroline — TherianYour college roommate, and her other self
 
 Google removed the PolyBuzz listing from the Play Store on 5 December 2026. Apple removed the iPhone app seven weeks earlier, on 15 October. Neither company has explained the decision, and PolyBuzz has not published a statement about either removal.
 
@@ -150,20 +144,15 @@ The 32-bit build below runs to 106 MB on the same logic. It came from a differen
 
 Five steps, and the third is the one people trip over. Android handles a split bundle differently from a normal APK.
 
-**Check your phone is 64-bit**  
-The file in the button above carries arm64-v8a libraries only, and practically every Android phone sold since 2016 qualifies. If yours predates that, download the 32-bit build instead — the steps below apply to it unchanged.
+Check your phone is 64-bitThe file in the button above carries arm64-v8a libraries only, and practically every Android phone sold since 2016 qualifies. If yours predates that, download the 32-bit build instead — the steps below apply to it unchanged.
 
-**Download the file**  
-Use the button above. A 192 MB download takes a minute or two on a decent connection and lands in your Downloads folder.
+Download the fileUse the button above. A 192 MB download takes a minute or two on a decent connection and lands in your Downloads folder.
 
-**Open it with a split-APK installer**  
-Tapping an `.xapk` or an `.apkm` does nothing on stock Android, because the system expects a single APK and these archives hold several. Install any split-APK installer first, then open the file from inside it.
+Open it with a split-APK installerTapping an `.xapk` or an `.apkm` does nothing on stock Android, because the system expects a single APK and these archives hold several. Install any split-APK installer first, then open the file from inside it.
 
-**Allow installs from that app**  
-Android asks once, the first time an app tries to install something. Tap **Settings** and grant the permission to the installer you just used.
+Allow installs from that appAndroid asks once, the first time an app tries to install something. Tap **Settings** and grant the permission to the installer you just used.
 
-**Sign in**  
-Use the same account as before. Your characters, chats and membership come back from the server within seconds.
+Sign inUse the same account as before. Your characters, chats and membership come back from the server within seconds.
 
 **Do not uninstall your existing copy first.** Installing over the top keeps your local data and proves the signature matches. Uninstalling throws that data away and tells you nothing.
 
@@ -183,6 +172,54 @@ This check costs nothing and proves the most. Android compares signing certifica
 **Play Protect may warn you.** Android flags apps it did not install from Play, and PolyBuzz now falls in that group everywhere. The warning describes where a file came from, not what sits inside it.
 
 **Updates stop here.** A sideloaded app does not update through Google Play. When a newer build appears you will have to come back and install it by hand.
+
+## What the app asks your phone for
+
+Sixty permissions are declared in the manifest. That number sounds worse than it is, and the breakdown is the point.
+
+| Permission | What it would be for | Can you refuse it? |
+|---|---|---|
+| Camera | Taking a picture for a profile or a character. | Yes — denied until you tap Allow |
+| Microphone | Voice messages and the voice feature. | Yes — denied until you tap Allow |
+| Location · fine and coarse | Nothing in the app’s own feature list needs this. Advertising and analytics libraries routinely ask for it. | Yes — denied until you tap Allow |
+| Phone state | Advertising and crash-reporting kits use it to tell one device from another. | Yes — denied until you tap Allow |
+| Storage · read and write | Picking and saving images. | Yes, on Android 12 and below |
+| Notifications | Replies arriving while the app is closed. | Yes, on Android 13 and up |
+
+Those six are the whole of what Android will ever put to you as a question. Everything else is granted at install time and cannot be switched off individually — which is exactly why it is worth knowing how ordinary the rest of the list is.
+
+**Seventeen of the sixty are the same thing seventeen times.** One notification-badge library asks Samsung, Huawei, HTC, Sony, Oppo, and four other launchers, separately, for permission to put an unread dot on the app icon. Each phone maker invented its own, so the library asks them all.
+
+**Five are advertising.** Google’s advertising ID and the four newer Privacy Sandbox entries that replace it. **Four more need a trip to Settings** rather than a tap: drawing over other apps, changing system settings, usage access, and exact alarms. Android does not grant any of those from an install.
+
+One entry, `INSTALL_GRANT_RUNTIME_PERMISSIONS`, is reserved for apps signed by the device manufacturer. A sideloaded app never receives it, so it sits in the manifest doing nothing at all.
+
+**Declared is not the same as used.** A permission in a manifest is a request Android may put to you later, usually because a bundled library wanted the option. The six in the table are denied by default, every time, until you say otherwise.
+
+## Your account, your chats, and anything you paid for
+
+The short version: none of it was ever on your phone.
+
+**Chats and characters**  
+They sit on PolyBuzz’s servers against your login, not in the app. Sign in from this build, from an older copy, or from the website, and the same history loads.
+
+**Signing in**  
+The same email or the same Google account as before. A store removing a listing does not close an account — nothing changed on PolyBuzz’s side on 5 December.
+
+**Anything you paid for**  
+If you subscribed through Google Play, Play is the only thing that can tell you whether it is still renewing. Open the Play Store, then **Payments and subscriptions**. If you paid on the website, manage it there.
+
+**We have not tested buying anything from a sideloaded copy, so we are not going to tell you it works.** If a paid membership matters to you, check Play before you uninstall anything.
+
+## Keeping a sideloaded copy up to date
+
+Google Play updates the apps it lists. It no longer lists this one, so nothing is going to update it for you. A sideloaded app stays on the version you installed until you install a newer one yourself.
+
+That is less fragile than it sounds. Android installs a newer build straight over the old one and keeps your local data, on one condition: the new file has to carry the same signing certificate. That is the fingerprint printed in the file details above — compare it against anything claiming to be a PolyBuzz update before you install it.
+
+A file that refuses to install over your existing copy has told you something useful for free. It was signed by somebody else.
+
+This page carries 2.3.10. If a newer build appears and reaches us with the signature intact, this page gets it, and the fingerprint above will not have moved.
 
 ## What PolyBuzz does
 

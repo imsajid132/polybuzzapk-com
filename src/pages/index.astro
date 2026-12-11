@@ -6,10 +6,11 @@ import Faq from '../components/Faq.astro';
 import DataTable from '../components/DataTable.astro';
 import DownloadBox from '../components/DownloadBox.astro';
 import Characters from '../components/Characters.astro';
+import Icon from '../components/Icon.astro';
 import {
   file, file32, meta, hero, toc, whyGone, whereNow, whatYouGet, fileDetails,
   builds, sizes, install, verify, aboutApp, versions, alternatives, faq,
-  characters, genres,
+  characters, genres, permissions, account, updates,
 } from '../data/home.ts';
 
 const jsonLd = [
@@ -154,8 +155,11 @@ const jsonLd = [
       <ol class="steps">
         {install.steps.map((s) => (
           <li>
-            <h3>{s.h}</h3>
-            <p set:html={s.p} />
+            <span class="steps__ic"><Icon name={s.icon} /></span>
+            <div class="steps__body">
+              <h3>{s.h}</h3>
+              <p set:html={s.p} />
+            </div>
           </li>
         ))}
       </ol>
@@ -178,6 +182,31 @@ const jsonLd = [
       </ul>
       <div class="callouts">
         {verify.callouts.map((c) => <p class="callout callout--warn" set:html={c} />)}
+      </div>
+    </Section>
+
+    <Section id="permissions" title={permissions.title} lede={permissions.lede}>
+      <DataTable head={permissions.head} rows={permissions.rows} />
+      <div class="prose pad">
+        {permissions.body.map((p) => <p set:html={p} />)}
+      </div>
+    </Section>
+
+    <Section id="account" title={account.title} lede={account.lede}>
+      <ul class="points">
+        {account.points.map((a) => (
+          <li>
+            <h3>{a.h}</h3>
+            <p set:html={a.p} />
+          </li>
+        ))}
+      </ul>
+      <p class="callout callout--warn pad" set:html={account.callout} />
+    </Section>
+
+    <Section id="updates" title={updates.title}>
+      <div class="prose">
+        {updates.body.map((p) => <p set:html={p} />)}
       </div>
     </Section>
 
@@ -296,7 +325,23 @@ const jsonLd = [
     counter-increment: step;
     display: grid;
     grid-template-columns: 40px minmax(0, 1fr);
-    gap: 15px;
+    grid-template-rows: auto auto;
+    gap: 6px 15px;
+    align-items: start;
+  }
+  .steps__body { min-width: 0; grid-row: 1 / 3; grid-column: 2; }
+  .steps li::before { grid-row: 1; grid-column: 1; }
+
+  /* The glyph sits under the number, in the same column, so the left rail
+     reads as one marker rather than two competing ones. */
+  .steps__ic {
+    grid-row: 2;
+    grid-column: 1;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    color: var(--accent);
+    opacity: 0.75;
   }
   .steps li::before {
     content: counter(step, decimal-leading-zero);

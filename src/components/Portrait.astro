@@ -1,0 +1,99 @@
+---
+/* Original artwork, drawn here rather than taken from the app.
+   Every portrait is built from the same two shapes — a head and a pair of
+   shoulders — lit from the left by drawing each twice: once in the accent
+   colour, once in the body colour offset a few pixels right. What separates
+   one character from the next is the palette and what sits on top.
+   The head is a shade lighter than the body on purpose: a hat, a hood or a
+   crown in body colour has to read against something, and at the size these
+   run (about 150px) a tonal step is the only thing that survives.
+   Silhouettes rather than faces: a flat shape reads as "someone" at thumbnail
+   size, where a rendered face just reads as uncanny. */
+interface Props { kind: string; }
+const { kind } = Astro.props;
+
+type Look = { a: string; b: string; ink: string; face: string; hit: string };
+
+const looks: Record<string, Look> = {
+  royal:       { a: '#3f1c75', b: '#1b0c3a', ink: '#130827', face: '#2a1250', hit: '#ffc266' },
+  mafia:       { a: '#2f1655', b: '#160a2e', ink: '#0f0622', face: '#231041', hit: '#ff5fa8' },
+  student:     { a: '#50164b', b: '#220a2a', ink: '#16071e', face: '#301039', hit: '#d9c9ff' },
+  assassin:    { a: '#152a46', b: '#0a1322', ink: '#060d18', face: '#13263e', hit: '#43e3a5' },
+  therian:     { a: '#472313', b: '#1f0f08', ink: '#150a04', face: '#2d1609', hit: '#ffb15c' },
+  billionaire: { a: '#1d3143', b: '#0b1620', ink: '#070f18', face: '#152a3b', hit: '#a98bff' },
+};
+
+const l = looks[kind] ?? looks.royal;
+const id = `p-${kind}`;
+
+/* Drawn once, reused for the rim pass. */
+const HEAD = 'M200 96c42 0 70 31 70 75s-28 81-70 81-70-37-70-81 28-75 70-75z';
+const BODY = 'M62 400c0-84 62-126 138-126s138 42 138 126z';
+---
+
+<svg class="pt" viewBox="0 0 400 400" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color={l.a} />
+      <stop offset="1" stop-color={l.b} />
+    </linearGradient>
+    <clipPath id={`${id}-clip`}><rect width="400" height="400" /></clipPath>
+  </defs>
+
+  <g clip-path={`url(#${id}-clip)`}>
+    <rect width="400" height="400" fill={`url(#${id}-bg)`} />
+    <circle cx="200" cy="206" r="158" fill="none" stroke={l.hit} stroke-opacity="0.18" stroke-width="2" />
+    <circle cx="200" cy="206" r="124" fill={l.hit} fill-opacity="0.15" />
+
+    <path d={BODY} fill={l.hit} transform="translate(-10 -6)" />
+    <path d={BODY} fill={l.ink} />
+    <path d={HEAD} fill={l.hit} transform="translate(-10 -6)" />
+    <path d={HEAD} fill={l.face} />
+
+    {kind === 'royal' && (
+      <path d="M152 98l13-44 20 27 15-38 15 38 20-27 13 44z" fill={l.hit} />
+    )}
+    {kind === 'mafia' && (
+      <g>
+        <ellipse cx="200" cy="100" rx="106" ry="15" fill={l.ink} />
+        <path d="M150 100c0-33 17-52 50-52s50 19 50 52z" fill={l.ink} />
+        <rect x="150" y="88" width="100" height="12" rx="2" fill={l.hit} />
+      </g>
+    )}
+    {kind === 'student' && (
+      <g>
+        <path d="M124 320c-8-104 14-178 76-178s84 74 76 178c-14-34-16-100-24-126-18 18-86 18-104 0-8 26-10 92-24 126z" fill={l.ink} />
+        <path d="M200 48c19 0 25 14 13 23 15-5 24 8 15 19-11-11-45-11-56 0-9-11 0-24 15-19-12-9-6-23 13-23z" fill={l.hit} />
+      </g>
+    )}
+    {kind === 'assassin' && (
+      <g>
+        <path d="M200 46c64 0 100 50 100 118 0 26-6 48-16 64-4-72-30-114-84-114s-80 42-84 114c-10-16-16-38-16-64 0-68 36-118 100-118z" fill={l.ink} />
+        <rect x="130" y="196" width="140" height="30" rx="10" fill={l.ink} />
+        <rect x="130" y="196" width="140" height="4" fill={l.hit} opacity="0.8" />
+      </g>
+    )}
+    {kind === 'therian' && (
+      <g>
+        <path d="M142 118l-16-64 64 32z" fill={l.ink} />
+        <path d="M258 118l16-64-64 32z" fill={l.ink} />
+        <path d="M150 112l-8-34 34 17z" fill={l.hit} />
+        <path d="M250 112l8-34-34 17z" fill={l.hit} />
+      </g>
+    )}
+    {kind === 'billionaire' && (
+      <g>
+        <path d="M150 288l50 32-18 80h-64z" fill={l.face} />
+        <path d="M250 288l-50 32 18 80h64z" fill={l.face} />
+        <path d="M200 320l13 12-8 48h-10l-8-48z" fill={l.hit} />
+      </g>
+    )}
+
+    <rect x="169" y="166" width="14" height="21" rx="7" fill={l.hit} />
+    <rect x="217" y="166" width="14" height="21" rx="7" fill={l.hit} />
+  </g>
+</svg>
+
+<style>
+  .pt { display: block; width: 100%; height: 100%; }
+</style>
