@@ -341,6 +341,14 @@ code {
 
 /* --- sections ----------------------------------------------------------- */
 
+/* Every section ended exactly where the next one began — zero gap, the whole
+   way down. Where a section closed on running text it still read as separated,
+   because line leading leaves air below the last line. Where it closed on a
+   bordered box, the border reached the edge and its 5px shadow fell past it,
+   straight onto the next heading. One explicit rhythm, so the spacing no
+   longer depends on what the previous section happened to end with. */
+section + section { margin-top: 3rem; }
+
 .section__head { margin-bottom: 1.2rem; }
 .section__head p { color: var(--text-muted); margin-top: 0.45rem; }
 
