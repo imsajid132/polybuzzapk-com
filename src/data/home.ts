@@ -97,7 +97,7 @@ export const hero = {
       '<strong>Tapping this file will not install it.</strong> Get the free ' +
       '<a href="' + PLAY_URL + '" rel="noopener">XAPK Installer</a> from the ' +
       'Play Store first, then open this file inside it.',
-    link: 'Watch the 15-second install',
+    link: 'Watch the 33-second install',
     href: '#watch',
   },
   sub: 'Cloud Whale Interactive Technology · AI character chat',

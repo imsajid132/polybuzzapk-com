@@ -23,10 +23,25 @@ const howTo = {
     { '@type': 'HowToStep', position: 4, name: 'Tap install', text: 'Tap install and grant the permission Android asks for once.' },
   ],
 };
+
+/* A <video> tag alone tells Google nothing. These are the fields it actually
+   reads for a video result: how long it runs, what frame to show, and when it
+   went up. The clip is declared here, on the page the guide lives on, and not
+   again on the homepage, so there is one home for it. */
+const video = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: 'How to install an XAPK file on Android',
+  description: c.meta.description,
+  thumbnailUrl: 'https://polybuzzapk.com' + c.video.poster,
+  contentUrl: 'https://polybuzzapk.com' + c.video.src,
+  uploadDate: '2026-12-12',
+  duration: 'PT33S',
+};
 ---
 
 <Base title={c.meta.title} description={c.meta.description} path="/how-to-install-xapk/"
-  jsonLd={[{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs }, howTo]}>
+  jsonLd={[{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs }, howTo, video]}>
   <div class="wrap head">
     <h1>{c.h1}</h1>
     <p class="lede">{c.lede}</p>

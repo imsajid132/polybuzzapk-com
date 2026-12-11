@@ -6,8 +6,13 @@
  * worse than nothing. With no file set this renders nothing at all and the
  * written steps carry the page.
  *
- * `src` is a file under /public. `poster` is the first frame, so the page
- * does not sit on a black rectangle while the video loads.
+ * `src` is a file under /public. `poster` is a frame from the opening step,
+ * so the page does not sit on a black rectangle while the video loads.
+ *
+ * The clip carries a music track, so it is deliberately NOT muted: nothing
+ * plays until the visitor presses play, and when they do they should get the
+ * clip as it was made. It does not loop either — it ends on "installed", and
+ * restarting from the top would read as a glitch.
  */
 interface Props { src: string; poster?: string; caption?: string; id?: string }
 const { src, poster, caption, id } = Astro.props;
@@ -19,10 +24,8 @@ const { src, poster, caption, id } = Astro.props;
     poster={poster}
     controls
     playsinline
-    muted
-    loop
     preload="none"
-    aria-label="The install step by step, from screenshots taken during a real install"
+    aria-label="A step-by-step walkthrough of the install, from downloading the file to the finished app"
   ></video>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
@@ -33,14 +36,13 @@ const { src, poster, caption, id } = Astro.props;
   /* Linked to directly, so it needs to clear the sticky header when jumped to. */
   .vid[id] { scroll-margin-top: 88px; }
 
-  /* The clip is portrait, so height is what binds, not width: at full
-     content width on a 375px phone it works out 814px tall, which is the
-     whole viewport and would push the controls off the bottom. 72vh keeps
-     the controls on screen, and the native fullscreen button is there for
-     anyone who wants to read the small print in a screenshot. */
+  /* preload="none" means the browser knows nothing about the file until the
+     visitor presses play, so without a declared ratio the box would be a flat
+     line and everything below it would jump once the first frame arrived.
+     The clip is 1920x1080, so 16/9 reserves exactly the right space. */
   .vid video {
-    max-width: 100%;
-    max-height: 72vh;
+    width: 100%;
+    aspect-ratio: 16 / 9;
     border: 3px solid var(--border);
     border-radius: var(--r-md);
     background: #000;

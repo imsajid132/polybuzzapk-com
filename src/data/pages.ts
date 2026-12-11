@@ -258,7 +258,7 @@ export const howToInstall = {
   video: {
     src: '/install-xapk.mp4',
     poster: '/install-xapk.jpg',
-    caption: 'A real install, on a real phone. 15 seconds.',
+    caption: 'The whole install, end to end. 33 seconds.',
   },
   sections: [
     {
