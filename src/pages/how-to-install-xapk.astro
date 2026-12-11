@@ -32,6 +32,10 @@ const howTo = {
   <div class="wrap head">
     <h1>{c.h1}</h1>
     <p class="lede">{c.lede}</p>
+    <p class="head__cta">
+      <span>{c.cta.text}</span>
+      <a class="btn btn--primary" href={c.cta.href} rel="noopener">{c.cta.label}</a>
+    </p>
   </div>
 
   <div class="wrap body">
@@ -63,4 +67,16 @@ const howTo = {
 
 <style>
   .head { padding-top: 3rem; }
+
+  /* Sentence and button on one line where there is room, stacked where there
+     is not, so the button never ends up orphaned on a phone. */
+  .head__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin: 1.1rem 0 0;
+    font-weight: 600;
+  }
+  .head__cta span { flex: 1 1 14rem; }
 </style>

@@ -239,6 +239,13 @@ export const howToInstall = {
   lede:
     'Tapping the file does nothing, and that is not a broken download. Four ' +
     'steps, about two minutes, and you only ever do the first one once.',
+  /* Some readers never get past the first screen, so the one link they
+     actually need sits in the opening block as well as in step one. */
+  cta: {
+    text: 'You need one free app from the Play Store, and nothing else:',
+    label: 'Get XAPK Installer',
+    href: 'https://play.google.com/store/apps/details?id=com.wuliang.xapkinstaller',
+  },
   sections: [
     {
       id: 'why',
@@ -256,7 +263,7 @@ export const howToInstall = {
       title: 'The four steps',
       demo: true,
       body: [
-        '<strong>1. Install XAPK Installer.</strong> It is free and it is on the Play Store, which matters: an app from the Play Store installs with one tap, so you never have to switch on “install unknown apps” just to get the tool itself.',
+        '<strong>1. Install <a href="https://play.google.com/store/apps/details?id=com.wuliang.xapkinstaller" rel="noopener">XAPK Installer</a>.</strong> It is free and it is on the Play Store, which matters: an app from the Play Store installs with one tap, so you never have to switch on “install unknown apps” just to get the tool itself.',
         '<strong>2. Download our file</strong> if you have not already. It lands in your Downloads folder like anything else.',
         '<strong>3. Open XAPK Installer and pick the file.</strong> It scans for XAPKs on its own, so our file is usually already listed when the app opens. Do not go back to the Files app and tap the file — that is the step that fails.',
         '<strong>4. Tap install, and allow it when Android asks.</strong> Android asks once per installer, the first time that app tries to install something. Grant it and the install runs through.',
