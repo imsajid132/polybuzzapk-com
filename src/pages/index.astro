@@ -7,6 +7,7 @@ import DataTable from '../components/DataTable.astro';
 import DownloadBox from '../components/DownloadBox.astro';
 import Characters from '../components/Characters.astro';
 import Icon from '../components/Icon.astro';
+import Aside from '../components/Aside.astro';
 import {
   file, file32, meta, hero, toc, whyGone, whereNow, whatYouGet, fileDetails,
   builds, sizes, install, verify, aboutApp, versions, alternatives, faq,
@@ -83,11 +84,9 @@ const jsonLd = [
     </div>
   </div>
 
-  <div class="wrap">
-    <Toc items={toc} />
-  </div>
-
   <div class="wrap body">
+    <div class="body__main">
+    <Toc items={toc} />
     <Section id="why-gone" title={whyGone.title}>
       <div class="prose">
         {whyGone.body.map((p) => <p set:html={p} />)}
@@ -235,6 +234,9 @@ const jsonLd = [
     <Section id="faq" title="Questions people ask">
       <Faq items={faq} />
     </Section>
+    </div>
+
+    <Aside />
   </div>
 </Base>
 
@@ -365,4 +367,25 @@ const jsonLd = [
   }
 
   .pad { margin-top: 1.2rem; }
+
+  /* --- body and rail ---------------------------------------------------
+     The reading column stops at about 62ch, which left a band of dead space
+     down the right of every section. The rail fills it with the download and
+     the four numbers people check, so neither is only at the top of the page. */
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 282px;
+    gap: 2.6rem;
+    /* No align-items here. A sticky child can only travel inside its parent,
+       so the aside has to stretch to the full row height or the card unsticks
+       the moment the page scrolls past its own 430px. */
+  }
+  .body__main { min-width: 0; }
+
+  /* Below this the reading column needs the whole width, so the rail goes:
+     the same download button already sits in the hero a screen above. */
+  @media (max-width: 1000px) {
+    .body { grid-template-columns: 1fr; gap: 0; }
+    .body :global(.rail) { display: none; }
+  }
 </style>
