@@ -43,12 +43,28 @@ const jsonLd = [
 <Base title={meta.title} description={meta.description} path="/" jsonLd={jsonLd}>
   <section class="hero">
     <div class="wrap hero__in">
-      <p class="flash">{hero.flash}</p>
-
       <div class="hero__deck">
         <div class="hero__say">
-          <h1>{hero.h1}</h1>
-          <p class="hero__sub">{hero.sub}</p>
+          <div class="hero__id">
+            <img
+              class="hero__icon"
+              src="/img/polybuzz-icon.png"
+              width="512" height="512"
+              alt="PolyBuzz app icon"
+              fetchpriority="high"
+            />
+            <div class="hero__name">
+              <h1>{hero.h1}</h1>
+              <p class="hero__sub">{hero.sub}</p>
+            </div>
+          </div>
+
+          <ul class="chips hero__badges">
+            <li class="chip chip--ok">Signature checked</li>
+            <li class="chip">{file.minAndroid}</li>
+            <li class="chip">No sign-up</li>
+            <li class="chip">{file.updated}</li>
+          </ul>
 
           <div class="hero__cta">
             <a class="btn btn--primary btn--lg btn--block" href={file.href}>
@@ -60,12 +76,15 @@ const jsonLd = [
             </a>
           </div>
 
-          <ul class="chips hero__badges">
-            <li class="chip chip--ok">Signature checked</li>
-            <li class="chip">{file.minAndroid}</li>
-            <li class="chip">No sign-up</li>
-            <li class="chip">{file.updated}</li>
-          </ul>
+          <dl class="facts">
+            <p class="facts__h">Read out of the file we host</p>
+            {hero.facts.map((f) => (
+              <div class="facts__row">
+                <dt>{f.k}</dt>
+                <dd>{f.v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
         <h2 class="visually-hidden">Characters people are chatting to</h2>
@@ -263,10 +282,63 @@ const jsonLd = [
     align-items: center;
   }
 
-  .hero__say > * + * { margin-top: 1rem; }
-  .hero__sub { color: var(--text-muted); font-size: 1.05rem; }
+  .hero__say > * + * { margin-top: 1.25rem; }
 
-  .hero__cta { display: grid; gap: 10px; max-width: 26rem; }
+  /* The app's own icon, at the size a store listing would show it. It is the
+     fastest way to tell someone they are on the page for the right app. */
+  .hero__id { display: flex; align-items: flex-start; gap: 16px; }
+  .hero__icon {
+    width: 92px;
+    height: 92px;
+    flex: none;
+    border: 3px solid var(--border);
+    border-radius: 21px;
+    box-shadow: var(--lift);
+    margin-top: 4px;
+  }
+  .hero__name { min-width: 0; }
+  .hero__name h1 { margin: 0; }
+  .hero__sub { color: var(--text-muted); font-size: 1.02rem; margin-top: 0.35rem; }
+
+  /* 10px put the primary button's 5px shadow almost against the one below. */
+  .hero__cta { display: grid; gap: 16px; max-width: 26rem; }
+
+  /* The claim this site is built on, with the numbers behind it in reach of
+     the download button rather than three screens down. */
+  .facts {
+    margin: 0;
+    padding: 14px 17px 6px;
+    border: 3px solid var(--border-sm);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    max-width: 26rem;
+  }
+  .facts__h {
+    margin: 0 0 7px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .facts__row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 14px;
+    padding: 8px 0;
+    border-top: 2px solid var(--border-sm);
+    font-size: 0.89rem;
+  }
+  .facts__row dt { color: var(--text-faint); }
+  .facts__row dd {
+    margin: 0;
+    color: var(--text);
+    font-weight: 700;
+    text-align: right;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
 
   /* Side by side, the file line broke mid-token ("arm64-\u2060v8a" across two
      lines) and took the label with it. Stacked, neither can. */
@@ -274,7 +346,7 @@ const jsonLd = [
     flex-direction: column;
     gap: 4px;
   }
-  .hero__badges { margin-top: 1.1rem; }
+
 
   /* The app's own filter row, flattened into a statement. These are not
      controls, so they are not styled as if they could be pressed. */
@@ -304,7 +376,11 @@ const jsonLd = [
 
   @media (max-width: 880px) {
     .hero__deck { grid-template-columns: 1fr; gap: 1.8rem; }
-    .hero__cta { max-width: none; }
+    .hero__cta, .facts { max-width: none; }
+  }
+  @media (max-width: 440px) {
+    .hero__id { gap: 13px; }
+    .hero__icon { width: 68px; height: 68px; border-radius: 17px; }
   }
 
   /* --- repeated blocks -------------------------------------------------- */

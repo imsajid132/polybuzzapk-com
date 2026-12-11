@@ -1,0 +1,86 @@
+---
+/* The bar that rides along the bottom of the screen on phones and tablets.
+   On a wide screen the sticky rail already keeps a download button in view,
+   so this hides there rather than stacking two of the same thing. */
+import { file } from '../data/home.ts';
+---
+
+<div class="dlbar">
+  <img class="dlbar__ic" src="/img/polybuzz-icon.png" width="512" height="512" alt="" />
+  <div class="dlbar__t">
+    <b>PolyBuzz APK</b>
+    <span>{`v${file.version} · ${file.size} · XAPK`}</span>
+  </div>
+  <a class="dlbar__go" href={file.href}>Download</a>
+</div>
+
+<style>
+  .dlbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 14px calc(9px + env(safe-area-inset-bottom, 0px));
+    border-top: 3px solid var(--border);
+    background: var(--surface);
+    box-shadow: 0 -10px 30px -18px rgb(0 0 0 / 70%);
+  }
+
+  .dlbar__ic {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 11px;
+    border: 2px solid var(--border-sm);
+  }
+
+  .dlbar__t { min-width: 0; line-height: 1.25; }
+  .dlbar__t b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dlbar__t span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dlbar__go {
+    flex: none;
+    margin-left: auto;
+    padding: 13px 20px;
+    border-radius: var(--r-sm);
+    background: var(--grad);
+    color: var(--btn-fg);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.97rem;
+    text-decoration: none;
+    white-space: nowrap;
+    /* Measured at 45px tall, just over the 44px a thumb target needs. */
+    line-height: 1.2;
+  }
+  .dlbar__go:active { transform: translateY(1px); }
+
+  /* Narrow phones: the version line is the first thing to go. */
+  @media (max-width: 359px) {
+    .dlbar { gap: 9px; padding-inline: 11px; }
+    .dlbar__go { padding-inline: 15px; }
+  }
+
+  @media (min-width: 1001px) {
+    .dlbar { display: none; }
+  }
+</style>

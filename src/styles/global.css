@@ -16,8 +16,10 @@
      4. One hot pink, used only for things that are news — the Play Store
         removal badge, a section number. Never for body text.
 
-   Dark only. A light version of this would be a different design, not this
-   one with the lamps turned up.
+   It started dark only. The light set below is not the dark one with the
+   lamps turned up: the violets had to go darker to hold their contrast on
+   white, and the hot pink, the green and the amber all had to be remade. Both
+   sets are checked against the text that sits on them, not chosen by eye.
 --------------------------------------------------------------------------- */
 
 :root {
@@ -56,6 +58,15 @@
 
   --link: var(--accent-lt);
 
+  /* The translucent fill behind chips and the ghost button. */
+  --fill: rgb(30 19 56 / 70%);
+  /* Lettering that sits on --hot. */
+  --hot-fg: #15082e;
+  /* Lettering on a flat --accent fill. */
+  --on-accent: #15082e;
+  /* The accent-coloured drop on the one card that is dealt forward. */
+  --lift-card: 6px 6px 0 rgb(169 139 255 / 45%);
+
   /* Dark lettering on the gradient: 7:1 across the middle of it and 4.7:1 at
      its dark end. White on the same gradient is 2.6:1 and would fail. */
   --btn-fg: #15082e;
@@ -85,9 +96,60 @@
   color-scheme: dark;
 }
 
+/* --- light ---------------------------------------------------------------
+   Same page, different lighting. Every accent here is a darker cut of its
+   dark-mode twin, because #a98bff on white is 2.3:1 and unreadable. The
+   gradient is the one thing that carries over unchanged: its button text is
+   dark in both themes, so it did not need touching. */
+:root[data-theme='light'] {
+  --bg:        #f7f3ff;
+  --surface:   #ffffff;
+  --raised:    #f1ebff;
+  --border:    #c3aef2;
+  --border-sm: #ddd2f7;
+
+  --text:       #180d2e;
+  --text-muted: #46345f;
+  --text-faint: #5d4a7a;
+
+  --accent:      #6b3bdc;
+  --accent-lt:   #5a2cd0;
+  --accent-dark: #4a21b3;
+  --accent-tint: #ece4ff;
+
+  --hot:      #c21465;
+  --hot-tint: #ffe6f1;
+
+  --ok:        #0b7049;
+  --ok-tint:   #d9f7ea;
+  --warn:      #8a5300;
+  --warn-tint: #fff0d6;
+  --bad:       #b81f3c;
+  --bad-tint:  #ffe2e7;
+
+  --link: #5a2cd0;
+
+  --fill: #ece6fb;
+  --hot-fg: #ffffff;
+  --on-accent: #ffffff;
+  --lift-card: 6px 6px 0 rgb(107 59 220 / 28%);
+
+  --lift:    5px 5px 0 rgb(107 59 220 / 20%);
+  --lift-lg: 7px 7px 0 rgb(107 59 220 / 26%);
+  --glow:    0 24px 54px -28px rgb(107 59 220 / 45%);
+
+  color-scheme: light;
+}
+
 *,
 *::before,
 *::after { box-sizing: border-box; }
+
+:root[data-theme='light'] body {
+  background-image:
+    radial-gradient(900px 440px at 14% -8%, rgb(107 59 220 / 11%), transparent 62%),
+    radial-gradient(760px 420px at 92% 2%, rgb(194 20 101 / 7%), transparent 62%);
+}
 
 html {
   scroll-behavior: smooth;
@@ -104,6 +166,7 @@ body {
     radial-gradient(760px 420px at 92% 2%, rgb(255 95 168 / 12%), transparent 62%);
   background-repeat: no-repeat;
   color: var(--text);
+  transition: background-color 0.18s ease, color 0.18s ease;
   font-family: var(--font);
   font-size: 1.02rem;
   line-height: 1.65;
@@ -111,6 +174,11 @@ body {
 }
 
 img { max-width: 100%; height: auto; display: block; }
+
+/* Room for the fixed download bar, so it never covers the end of the page. */
+@media (max-width: 1000px) {
+  body { padding-bottom: calc(65px + env(safe-area-inset-bottom, 0px)); }
+}
 
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2px; }
 a:hover { color: var(--accent); }
@@ -205,7 +273,7 @@ code {
 }
 
 .btn--ghost {
-  background: rgb(30 19 56 / 70%);
+  background: var(--fill);
   border-color: var(--border);
   color: var(--text);
 }
@@ -261,7 +329,7 @@ code {
   padding: 5px 13px;
   border: 2px solid var(--border);
   border-radius: var(--r-pill);
-  background: rgb(30 19 56 / 65%);
+  background: var(--fill);
   color: var(--text-muted);
   font-size: 0.8rem;
   font-weight: 700;
@@ -290,21 +358,6 @@ hr {
   max-width: 68ch;
 }
 
-/* The news badge. Slightly off-level, because a perfectly level sticker is
-   the one thing that never looks stuck on. */
-.flash {
-  display: inline-block;
-  font-family: var(--font);
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #15082e;
-  background: var(--hot);
-  padding: 6px 13px;
-  border-radius: 7px;
-  transform: rotate(-1.4deg);
-}
 
 .visually-hidden {
   position: absolute;

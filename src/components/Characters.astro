@@ -57,7 +57,7 @@ const { items } = Astro.props;
   .tc:nth-child(2) {
     transform: translateY(-14px);
     border-color: var(--accent);
-    box-shadow: 6px 6px 0 rgb(169 139 255 / 45%);
+    box-shadow: var(--lift-card);
   }
 
   .tc__pic { position: relative; }
@@ -68,7 +68,7 @@ const { items } = Astro.props;
     left: 8px;
     top: 8px;
     background: var(--hot);
-    color: #15082e;
+    color: var(--hot-fg);
     border-radius: 6px;
     padding: 2px 8px;
     font-size: 0.68rem;

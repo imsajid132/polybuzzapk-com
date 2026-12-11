@@ -48,7 +48,20 @@ const chat = [
   .ph {
     position: relative;
     padding: 15px 11px 13px;
+    /* The phone is showing the app, and the app is dark. So the device keeps
+       the dark palette whatever the page around it is doing — otherwise the
+       light theme turned the chat into dark text on a black screen. */
+    --surface:   #170e2a;
+    --raised:    #1e1338;
+    --border:    #3a2566;
+    --border-sm: #2b1a4d;
+    --text:       #f6f1ff;
+    --text-muted: #c2b4e2;
+    --text-faint: #9284bb;
+    --ok: #43e3a5;
+
     background: #0a0515;
+    color: var(--text);
     border: 3px solid var(--border);
     border-radius: 26px;
     box-shadow: var(--lift);

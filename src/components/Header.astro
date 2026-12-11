@@ -21,8 +21,40 @@ const here = Astro.url.pathname;
         </a>
       ))}
     </nav>
+
+    <button class="tog" type="button" id="themeToggle" aria-label="Switch to light theme">
+      <svg class="tog__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2" />
+        <path d="M12 2.6v2.1M12 19.3v2.1M4.2 4.2l1.5 1.5M18.3 18.3l1.5 1.5M2.6 12h2.1M19.3 12h2.1M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5" />
+      </svg>
+      <svg class="tog__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z" />
+      </svg>
+    </button>
   </div>
 </header>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    function label() {
+      var light = root.getAttribute('data-theme') === 'light';
+      btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+      if (meta) meta.setAttribute('content', light ? '#f7f3ff' : '#0b0616');
+    }
+    label();
+    btn.addEventListener('click', function () {
+      var light = root.getAttribute('data-theme') === 'light';
+      if (light) root.removeAttribute('data-theme');
+      else root.setAttribute('data-theme', 'light');
+      try { localStorage.setItem('pb-theme', light ? 'dark' : 'light'); } catch (e) {}
+      label();
+    });
+  })();
+</script>
 
 <style>
   .site-head {
@@ -62,6 +94,28 @@ const here = Astro.url.pathname;
     color: transparent;
   }
 
+  /* A square the same height as a nav link, so the bar keeps one rhythm. */
+  .tog {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    margin-left: 8px;
+    padding: 0;
+    border: 2px solid var(--border-sm);
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  .tog:hover { color: var(--text); border-color: var(--border); }
+  .tog svg { width: 19px; height: 19px; }
+  /* Show the lamp you would be turning on, not the one you are in. */
+  .tog__moon { display: none; }
+  :global(:root[data-theme='light']) .tog__sun { display: none; }
+  :global(:root[data-theme='light']) .tog__moon { display: block; }
+
   .nav { display: flex; gap: 6px; }
   .nav__a {
     padding: 8px 14px;
@@ -92,5 +146,6 @@ const here = Astro.url.pathname;
     }
     .nav::-webkit-scrollbar { display: none; }
     .nav__a { white-space: nowrap; }
+    .tog { order: 2; margin-left: 0; }
   }
 </style>
