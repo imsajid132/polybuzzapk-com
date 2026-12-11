@@ -1,37 +1,40 @@
 ---
-/* The rail beside the body copy. It is not a second table of contents —
-   that already runs across the top. Its job is that the download and the four
-   numbers people actually check stay within reach through 3,700 words,
-   instead of living only at the top of the page. */
+/* The rail beside the body copy. A phone showing the app doing the one thing
+   it does, with the download under it, so both stay in reach through a long
+   read. The chat is written here — no real person, no borrowed character.
+   Still not a second table of contents; that runs across the top. */
 import { file, file32 } from '../data/home.ts';
+import Portrait from './Portrait.astro';
+
+const chat = [
+  { who: 'ai', t: 'You are late. The council started an hour ago.' },
+  { who: 'me', t: 'I had a reason. Walk with me?' },
+  { who: 'ai', t: 'Fine. But you are explaining it to the Duke, not me.' },
+];
 ---
-<aside class="rail" aria-label="Download summary">
+<aside class="rail" aria-label="Download">
   <div class="rail__in">
-    <div class="rail__id">
-      <img src="/img/polybuzz-icon.png" width="42" height="42" alt="" />
-      <div>
-        <strong>{file.name}</strong>
-        <span>{`Version ${file.version} · code ${file.versionCode}`}</span>
+    <div class="ph">
+      <span class="ph__notch" />
+      <div class="ph__top">
+        <span class="ph__av"><Portrait kind="royal" /></span>
+        <span class="ph__who">
+          <b>Royal Family</b>
+          <small>online</small>
+        </span>
+      </div>
+      <div class="ph__chat" aria-hidden="true">
+        {chat.map((m) => <p class:list={['bub', `bub--${m.who}`]}>{m.t}</p>)}
+        <span class="bub bub--dots"><i /><i /><i /></span>
       </div>
     </div>
 
-    <a class="btn btn--primary btn--block" href={file.href}>
+    <a class="btn btn--primary btn--block rail__dl" href={file.href}>
       Download XAPK
-      <small>{file.size}</small>
+      <small>{`${file.size} · ${file.arch}`}</small>
     </a>
     <a class="rail__alt" href={file32.href}>{`32-bit build · ${file32.size}`}</a>
-
-    <dl class="rail__facts">
-      <div><dt>Size</dt><dd>{file.size}</dd></div>
-      <div><dt>Needs</dt><dd>{file.minAndroid.replace('Android ', '')}</dd></div>
-      <div><dt>Build</dt><dd>{file.arch}</dd></div>
-      <div><dt>Updated</dt><dd>{file.updated}</dd></div>
-    </dl>
-
-    <a class="rail__chk" href="#verify">
-      <span class="chip chip--ok">Signature checked</span>
-      <span>How we checked →</span>
-    </a>
+    <p class="rail__meta">{`Version ${file.version} · ${file.minAndroid}`}</p>
   </div>
 </aside>
 
@@ -39,26 +42,113 @@ import { file, file32 } from '../data/home.ts';
   .rail__in {
     position: sticky;
     top: calc(var(--header-h) + 18px);
-    padding: 18px;
-    background: var(--surface);
+  }
+
+  /* --- the phone ------------------------------------------------------ */
+  .ph {
+    position: relative;
+    padding: 15px 11px 13px;
+    background: #0a0515;
     border: 3px solid var(--border);
-    border-radius: var(--r-lg);
+    border-radius: 26px;
     box-shadow: var(--lift);
   }
+  .ph__notch {
+    position: absolute;
+    top: 7px; left: 50%;
+    transform: translateX(-50%);
+    width: 52px; height: 7px;
+    border-radius: 99px;
+    background: var(--border);
+  }
 
-  .rail__id {
+  .ph__top {
     display: grid;
-    grid-template-columns: 42px minmax(0, 1fr);
-    gap: 11px;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 9px;
     align-items: center;
-    padding-bottom: 14px;
-    margin-bottom: 14px;
+    padding: 9px 4px 11px;
     border-bottom: 2px solid var(--border-sm);
   }
-  .rail__id img { border-radius: 10px; }
-  .rail__id strong { display: block; font-size: 0.9rem; line-height: 1.25; }
-  .rail__id span { display: block; margin-top: 2px; font-size: 0.74rem; color: var(--text-faint); }
+  .ph__av {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: block;
+  }
+  .ph__who b { display: block; font-size: 0.78rem; line-height: 1.2; }
+  .ph__who small { display: block; font-size: 0.66rem; color: var(--ok); }
 
+  .ph__chat {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 12px 2px 4px;
+    min-height: 168px;
+  }
+  .bub {
+    max-width: 85%;
+    padding: 7px 10px;
+    border-radius: 13px;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    opacity: 0;
+    animation: bub 0.45s ease-out forwards;
+  }
+  .bub--ai {
+    background: var(--raised);
+    border: 2px solid var(--border-sm);
+    border-bottom-left-radius: 4px;
+  }
+  .bub--me {
+    align-self: flex-end;
+    background: var(--grad);
+    color: var(--btn-fg);
+    font-weight: 600;
+    border-bottom-right-radius: 4px;
+  }
+  .bub:nth-child(1) { animation-delay: 0.25s; }
+  .bub:nth-child(2) { animation-delay: 1.1s; }
+  .bub:nth-child(3) { animation-delay: 2s; }
+
+  .bub--dots {
+    display: flex;
+    gap: 4px;
+    width: 42px;
+    padding: 9px 11px;
+    background: var(--raised);
+    border: 2px solid var(--border-sm);
+    animation-delay: 2.9s;
+  }
+  .bub--dots i {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--text-faint);
+    animation: dot 1.3s infinite;
+  }
+  .bub--dots i:nth-child(2) { animation-delay: 0.18s; }
+  .bub--dots i:nth-child(3) { animation-delay: 0.36s; }
+
+  @keyframes bub { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+  @keyframes dot { 50% { opacity: 0.3; transform: translateY(-3px); } }
+
+  /* It plays once on arrival and never again. For anyone who has asked their
+     system not to animate, it is simply already there. */
+  @media (prefers-reduced-motion: reduce) {
+    .bub { opacity: 1; animation: none; }
+    .bub--dots i { animation: none; }
+  }
+
+  /* --- the action ----------------------------------------------------- */
+  /* 282px is not wide enough for the label and the file line side by side,
+     which is how the button lays out everywhere else. Stack them here. */
+  .rail__dl {
+    margin-top: 15px;
+    flex-direction: column;
+    gap: 3px;
+    padding-top: 13px;
+    padding-bottom: 13px;
+  }
   .rail__alt {
     display: block;
     margin-top: 9px;
@@ -67,38 +157,10 @@ import { file, file32 } from '../data/home.ts';
     font-weight: 600;
     color: var(--text-muted);
   }
-
-  .rail__facts {
-    margin: 16px 0 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: var(--border-sm);
-    border: 2px solid var(--border-sm);
-    border-radius: 10px;
-    overflow: hidden;
-  }
-  .rail__facts > div { background: var(--raised); padding: 9px 11px; }
-  .rail__facts dt {
-    font-size: 0.64rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  .rail__meta {
+    margin-top: 9px;
+    text-align: center;
+    font-size: 0.7rem;
     color: var(--text-faint);
   }
-  .rail__facts dd {
-    margin: 2px 0 0;
-    font-size: 0.8rem;
-    font-weight: 700;
-    overflow-wrap: anywhere;
-  }
-
-  .rail__chk {
-    margin-top: 14px;
-    display: grid;
-    gap: 7px;
-    justify-items: start;
-    font-size: 0.75rem;
-    color: var(--text-faint);
-  }
-  .rail__chk:hover { color: var(--accent-lt); }
 </style>

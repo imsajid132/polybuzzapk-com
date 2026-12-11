@@ -1,0 +1,50 @@
+---
+/* A sideways strip rather than a grid: four portrait phone shots in a row
+   would each be too small to read, and on a phone a grid of phones is absurd.
+   Scrolling one is what the stores do, and it works. */
+interface Shot { src: string; cap: string; }
+interface Props { shots: Shot[]; note: string; }
+const { shots, note } = Astro.props;
+---
+<div class="shots">
+  <ul class="shots__row">
+    {shots.map((s) => (
+      <li>
+        <img src={s.src} width="560" height="1040" loading="lazy" decoding="async" alt={s.cap} />
+        <p>{s.cap}</p>
+      </li>
+    ))}
+  </ul>
+  <p class="note shots__note">{note}</p>
+</div>
+
+<style>
+  .shots__row {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 12px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 198px;
+    gap: 14px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+  }
+  .shots__row > li { scroll-snap-align: start; }
+
+  .shots__row img {
+    width: 100%;
+    height: auto;
+    border: 3px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--lift);
+    background: var(--surface);
+  }
+  .shots__row p {
+    margin-top: 11px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .shots__note { margin-top: 6px; }
+</style>

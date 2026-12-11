@@ -116,6 +116,7 @@ export const toc = [
   { id: 'account', label: 'Account, chats and membership' },
   { id: 'updates', label: 'Keeping it up to date' },
   { id: 'about-app', label: 'What PolyBuzz does' },
+  { id: 'screens', label: 'What it looks like' },
   { id: 'versions', label: 'Version history' },
   { id: 'alternatives', label: 'Alternatives' },
   { id: 'faq', label: 'Questions' },
@@ -449,4 +450,19 @@ export const updates = {
     'A file that <em>refuses</em> to install over your existing copy has told you something useful for free. It was signed by somebody else.',
     'This page carries 2.3.10. If a newer build appears and reaches us with the signature intact, this page gets it, and the fingerprint above will not have moved.',
   ],
+};
+
+/* Screenshots of 2.3.10 running on a phone. Every mirror that ranks has these
+   and we did not. The captions are ours; the characters on screen are the
+   app's own listings, which is worth saying on the page itself. */
+export const screens = {
+  title: 'What it looks like',
+  lede: 'Four screens from the build on this page.',
+  shots: [
+    { src: '/img/screens/explore-for-you.jpg', cap: 'Explore, which is where the app opens. Each card is a character, its chat count and a one-line hook.' },
+    { src: '/img/screens/explore-mafia.jpg', cap: 'The genre rail filters the same list. Mafia here; there are around two dozen more.' },
+    { src: '/img/screens/explore-featured.jpg', cap: 'Further along that rail — Featured, Billionaire, Kuudere, Midnight Sanctuary.' },
+    { src: '/img/screens/create-character.jpg', cap: 'Making your own: avatar, name, gender, a public intro and an opening line.' },
+  ],
+  note: 'The characters on these screens are other people’s listings inside the app, not ours and not endorsements.',
 };

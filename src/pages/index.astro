@@ -8,10 +8,11 @@ import DownloadBox from '../components/DownloadBox.astro';
 import Characters from '../components/Characters.astro';
 import Icon from '../components/Icon.astro';
 import Aside from '../components/Aside.astro';
+import Screens from '../components/Screens.astro';
 import {
   file, file32, meta, hero, toc, whyGone, whereNow, whatYouGet, fileDetails,
   builds, sizes, install, verify, aboutApp, versions, alternatives, faq,
-  characters, genres, permissions, account, updates,
+  characters, genres, permissions, account, updates, screens,
 } from '../data/home.ts';
 
 const jsonLd = [
@@ -219,6 +220,10 @@ const jsonLd = [
         ))}
       </ul>
       <p class="note pad" set:html={aboutApp.after} />
+    </Section>
+
+    <Section id="screens" title={screens.title} lede={screens.lede}>
+      <Screens shots={screens.shots} note={screens.note} />
     </Section>
 
     <Section id="versions" title={versions.title} lede={versions.lede}>
