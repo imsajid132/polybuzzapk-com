@@ -97,8 +97,8 @@ export const hero = {
       '<strong>Tapping this file will not install it.</strong> Get the free ' +
       '<a href="' + PLAY_URL + '" rel="noopener">XAPK Installer</a> from the ' +
       'Play Store first, then open this file inside it.',
-    link: 'How to install an XAPK file',
-    href: '/how-to-install-xapk/',
+    link: 'Watch the 15-second install',
+    href: '#watch',
   },
   sub: 'Cloud Whale Interactive Technology · AI character chat',
   /* Above the fold sirf wahi numbers jo file se khud nikale gaye hain. */
@@ -243,17 +243,6 @@ export const sizes = {
 
 export const install = {
   title: 'How to install the PolyBuzz XAPK',
-  /* Steps padhne wale ke liye hain. Yeh unke liye hai jo padhte nahi —
-     teen tasveerein, teen chhote jumle. */
-  visual: {
-    h: 'The whole thing, in three taps',
-    panels: [
-      { n: '1', h: 'Get XAPK Installer', p: 'Free, from the Play Store.' },
-      { n: '2', h: 'Pick our file in it', p: 'The one you just downloaded.' },
-      { n: '3', h: 'Tap install', p: 'Then sign in. Your chats come back.' },
-    ],
-  },
-  lede: 'Five steps, and the third is the one people trip over. Android handles a split bundle differently from a normal APK.',
   steps: [
     {
       icon: 'chip',

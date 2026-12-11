@@ -9,11 +9,11 @@
  * `src` is a file under /public. `poster` is the first frame, so the page
  * does not sit on a black rectangle while the video loads.
  */
-interface Props { src: string; poster?: string; caption?: string }
-const { src, poster, caption } = Astro.props;
+interface Props { src: string; poster?: string; caption?: string; id?: string }
+const { src, poster, caption, id } = Astro.props;
 ---
 
-<figure class="vid">
+<figure class="vid" id={id}>
   <video
     src={src}
     poster={poster}
@@ -29,6 +29,9 @@ const { src, poster, caption } = Astro.props;
 
 <style>
   .vid { margin: 0 0 1.6rem; display: grid; justify-items: center; gap: 0.6rem; }
+
+  /* Linked to directly, so it needs to clear the sticky header when jumped to. */
+  .vid[id] { scroll-margin-top: 88px; }
 
   /* The clip is portrait, so height is what binds, not width: at full
      content width on a 375px phone it works out 814px tall, which is the

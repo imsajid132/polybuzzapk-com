@@ -7,6 +7,7 @@ import DataTable from '../components/DataTable.astro';
 import DownloadBox from '../components/DownloadBox.astro';
 import Characters from '../components/Characters.astro';
 import Icon from '../components/Icon.astro';
+import InstallVideo from '../components/InstallVideo.astro';
 import Aside from '../components/Aside.astro';
 import Screens from '../components/Screens.astro';
 import {
@@ -14,6 +15,8 @@ import {
   builds, sizes, install, verify, aboutApp, versions, alternatives, faq,
   characters, genres, permissions, account, updates, screens,
 } from '../data/home.ts';
+/* The clip is defined once, with the guide, and used in both places. */
+import { howToInstall as guide } from '../data/pages.ts';
 
 const jsonLd = [
   {
@@ -176,41 +179,8 @@ const jsonLd = [
     </Section>
 
     <Section id="install" title={install.title} lede={install.lede}>
-      <div class="taps">
-        <h3 class="taps__h">{install.visual.h}</h3>
-        <ol class="taps__row">
-          {install.visual.panels.map((pan, i) => (
-            <li class="taps__p">
-              <span class="taps__art" aria-hidden="true">
-                {i === 0 && (
-                  <svg viewBox="0 0 48 48" class="taps__svg">
-                    <rect x="14" y="5" width="20" height="38" rx="4" />
-                    <path d="M24 15v12m0 0 4.5-4.5M24 27l-4.5-4.5" />
-                    <path d="M20 35h8" />
-                  </svg>
-                )}
-                {i === 1 && (
-                  <svg viewBox="0 0 48 48" class="taps__svg">
-                    <path d="M7 7h12l4 5v12H7z" />
-                    <path d="M26 18h8m0 0-3.5-3.5M34 18l-3.5 3.5" />
-                    <rect x="27" y="26" width="15" height="15" rx="3" />
-                    <path d="M31 33.5l3 3 5-6" />
-                  </svg>
-                )}
-                {i === 2 && (
-                  <svg viewBox="0 0 48 48" class="taps__svg">
-                    <circle cx="24" cy="24" r="17" />
-                    <path d="M16 24.5l6 6 11-13" />
-                  </svg>
-                )}
-                <span class="taps__n">{pan.n}</span>
-              </span>
-              <b>{pan.h}</b>
-              <span class="taps__p-sub">{pan.p}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <InstallVideo id="watch" src={guide.video.src} poster={guide.video.poster}
+        caption={guide.video.caption} />
 
       <ol class="steps">
         {install.steps.map((s) => (
@@ -226,6 +196,9 @@ const jsonLd = [
       <div class="callouts">
         <p class="callout callout--warn" set:html={install.callout} />
       </div>
+      <p class="moreguide">
+        <a href="/how-to-install-xapk/">Every error message, and what it means &rarr;</a>
+      </p>
     </Section>
 
     <Section id="verify" title={verify.title}>
@@ -470,66 +443,17 @@ const jsonLd = [
      thing for people who do not: three pictures and three short lines. It
      stays three across on a phone, because a row reads as a sequence and a
      stack reads as three unrelated things. */
-  .taps {
-    margin-bottom: 1.7rem;
-    padding: 16px 16px 18px;
-    border: 3px solid var(--border);
-    border-radius: var(--r-md);
-    background: var(--raised);
-  }
 
-  .taps__h { margin: 0 0 0.95rem; font-size: 1rem; font-weight: 700; color: var(--text-muted); }
 
-  .taps__row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
 
-  .taps__p { display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; }
-  .taps__p b { font-size: 0.92rem; line-height: 1.25; }
-  .taps__p-sub { font-size: 0.8rem; line-height: 1.35; color: var(--text-muted); }
 
-  .taps__art { position: relative; display: block; line-height: 0; }
 
-  .taps__svg {
-    width: 46px;
-    height: 46px;
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 2.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
 
-  .taps__n {
-    position: absolute;
-    top: -5px;
-    right: -7px;
-    display: grid;
-    place-items: center;
-    width: 21px;
-    height: 21px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: var(--on-accent);
-    font-size: 0.72rem;
-    font-weight: 800;
-    line-height: 1;
-  }
 
   /* On the narrowest phones the three columns are about 100px each, so the
      art and the lettering both come down a step rather than wrapping. */
-  @media (max-width: 420px) {
-    .taps { padding: 14px 10px 16px; }
-    .taps__row { gap: 7px; }
-    .taps__svg { width: 38px; height: 38px; }
-    .taps__p b { font-size: 0.84rem; }
-    .taps__p-sub { font-size: 0.74rem; }
-  }
+
+  .moreguide { margin: 1.3rem 0 0; font-weight: 700; }
 
   .steps {
     margin: 0;
