@@ -15,14 +15,6 @@ const here = Astro.url.pathname;
       <span class="brand__text">PolyBuzz<span class="brand__accent">APK</span></span>
     </a>
 
-    <nav class="nav" aria-label="Main">
-      {nav.map((i) => (
-        <a href={i.href} class:list={['nav__a', { 'is-here': here === i.href }]}>
-          {i.label}
-        </a>
-      ))}
-    </nav>
-
     <button class="tog" type="button" id="themeToggle" aria-label="Switch to light theme">
       <svg class="tog__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <circle cx="12" cy="12" r="4.2" />
@@ -32,6 +24,24 @@ const here = Astro.url.pathname;
         <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z" />
       </svg>
     </button>
+
+    <!-- The checkbox is the menu's open/closed state and the label is the
+         button that flips it, so the menu needs no script and still works if
+         one fails to load. The checkbox stays focusable rather than hidden,
+         which is what lets the keyboard reach the menu at all. The nav is
+         its sibling below, because the open state is read with `~`. -->
+    <input id="navtoggle" type="checkbox" class="visually-hidden" aria-label="Menu" />
+    <label class="burger" for="navtoggle">
+      <span></span><span></span><span></span>
+    </label>
+
+    <nav class="nav" aria-label="Main">
+      {nav.map((i) => (
+        <a href={i.href} class:list={['nav__a', { 'is-here': here === i.href }]}>
+          {i.label}
+        </a>
+      ))}
+    </nav>
   </div>
 </header>
 
@@ -96,6 +106,11 @@ const here = Astro.url.pathname;
     color: transparent;
   }
 
+  /* The links sit between the brand and the theme button on a wide screen,
+     but they come last in the markup so the open state can reach them. */
+  .nav { order: 2; display: flex; gap: 6px; }
+  .tog { order: 3; }
+
   /* A square the same height as a nav link, so the bar keeps one rhythm. */
   .tog {
     flex: none;
@@ -118,7 +133,6 @@ const here = Astro.url.pathname;
   :global(:root[data-theme='light']) .tog__sun { display: none; }
   :global(:root[data-theme='light']) .tog__moon { display: block; }
 
-  .nav { display: flex; gap: 6px; }
   .nav__a {
     padding: 8px 14px;
     border: 2px solid transparent;
@@ -135,39 +149,80 @@ const here = Astro.url.pathname;
     background: var(--surface);
   }
 
-  /* Phones: the links will not fit beside the brand, so they take their own
-     row and scroll sideways rather than wrapping into a tall block. */
-  @media (max-width: 720px) {
-    .bar { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 10px; gap: 10px; }
+  .burger { display: none; }
+
+  /* Four links plus the brand and the theme button stop fitting on one row
+     here. Below this they become a menu rather than a second row: wrapping
+     left "How to install" stranded on a line of its own, which read as a
+     heading rather than as the fourth link. */
+  @media (max-width: 860px) {
+    .burger {
+      order: 4;
+      display: grid;
+      gap: 5px;
+      place-content: center;
+      flex: none;
+      width: 40px;
+      height: 40px;
+      margin-left: 8px;
+      border: 2px solid var(--border-sm);
+      border-radius: var(--r-sm);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .burger span {
+      display: block;
+      width: 19px;
+      height: 2.5px;
+      border-radius: 2px;
+      background: var(--text-muted);
+      transition: transform 0.18s, opacity 0.18s;
+    }
+    .burger:hover span { background: var(--text); }
+
+    /* Open: the outer bars meet in the middle as a cross and the middle one
+       goes, so the button says which state pressing it leaves. */
+    #navtoggle:checked ~ .burger span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    #navtoggle:checked ~ .burger span:nth-child(2) { opacity: 0; }
+    #navtoggle:checked ~ .burger span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    /* The checkbox is clipped, so its focus ring has to be drawn on the
+       label instead or the menu is invisible to a keyboard. */
+    #navtoggle:focus-visible ~ .burger {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     .nav {
-      order: 3;
-      width: 100%;
-      flex-wrap: wrap;
-      gap: 2px 18px;
-      margin-left: -2px;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 20px 16px;
+      background: var(--bg);
+      border-bottom: 3px solid var(--border-sm);
     }
-    /* Three bordered pills wanted 344px of a 320px row, so one of them was
-       always being cut. Boxes are what cost the width, so on a phone the
-       links are plain text and the current page is marked with a rule under
-       it instead. They fit one row from 345px up, and wrap cleanly below. */
+    #navtoggle:checked ~ .nav { display: flex; }
+
     .nav__a {
-      white-space: nowrap;
-      padding: 10px 2px;
+      padding: 12px 14px;
       min-height: 44px;
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      border: 0;
-      border-bottom: 3px solid transparent;
-      border-radius: 0;
-      background: none;
-      font-size: 0.9rem;
+      border-color: var(--border-sm);
+      font-size: 1rem;
     }
-    .nav__a:hover { border-color: transparent; color: var(--text); }
-    .nav__a.is-here {
-      background: none;
-      color: var(--text);
-      border-bottom-color: var(--accent);
-    }
-    .tog { order: 2; margin-left: 0; }
+  }
+
+  /* The brand's text is what gives way first, so the three controls keep
+     their 40px targets all the way down. */
+  @media (max-width: 380px) {
+    .bar { gap: 10px; }
+    .tog, .burger { margin-left: 0; }
+    .brand { font-size: 1.05rem; gap: 8px; }
+    .brand__mark { width: 26px; height: 26px; }
   }
 </style>
