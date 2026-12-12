@@ -66,7 +66,7 @@ const jsonLd = [
             <li class="chip chip--ok">Signature checked</li>
             <li class="chip">{file.minAndroid}</li>
             <li class="chip">No sign-up</li>
-            <li class="chip">{file.updated}</li>
+            <li class="chip">Updated {file.updated}</li>
           </ul>
 
           <div class="hero__cta">
@@ -107,23 +107,24 @@ const jsonLd = [
 
   <div class="wrap">
     <div class="prose intro">
+      {/* Teen paragraph se ziyada nahi. hero.note yahan se nikal gaya:
+          "No sign-up" pehle se above the fold ek chip hai, aur button ke
+          neeche tapNote mojood hai, to intro mein wo chotha paragraph
+          sirf dohraav tha. */}
       {hero.lede.map((p) => <p set:html={p} />)}
-      <p class="note">{hero.note}</p>
     </div>
   </div>
 
   <div class="wrap body">
     <div class="body__main">
     <Toc items={toc} />
-    <Section id="why-gone" title={whyGone.title}>
+    <Section id="why-gone" title={whyGone.title} lede={whyGone.lede}>
       <div class="prose">
         {whyGone.body.map((p) => <p set:html={p} />)}
       </div>
       <div class="callouts">
         <p class="callout" set:html={whyGone.callout} />
       </div>
-      <p class="note pad">{whyGone.tableLede}</p>
-      <DataTable head={whyGone.head} rows={whyGone.rows} rowHeaders />
       <p class="note pad" set:html={whyGone.cta} />
     </Section>
 
@@ -148,7 +149,7 @@ const jsonLd = [
       </div>
     </Section>
 
-    <Section id="file-details" title={fileDetails.title}>
+    <Section id="file-details" title={fileDetails.title} lede={fileDetails.lede}>
       <DataTable head={fileDetails.head} rows={fileDetails.rows} rowHeaders />
       <p class="note pad" set:html={fileDetails.after} />
     </Section>
@@ -169,7 +170,7 @@ const jsonLd = [
       </div>
     </Section>
 
-    <Section id="file-size" title={sizes.title}>
+    <Section id="file-size" title={sizes.title} lede={sizes.lede}>
       <div class="prose">
         {sizes.body.map((p) => <p set:html={p} />)}
       </div>
@@ -201,7 +202,7 @@ const jsonLd = [
       </p>
     </Section>
 
-    <Section id="verify" title={verify.title}>
+    <Section id="verify" title={verify.title} lede={verify.lede}>
       <div class="prose">
         {verify.body.map((p) => <p set:html={p} />)}
       </div>
@@ -237,7 +238,7 @@ const jsonLd = [
       <p class="callout callout--warn pad" set:html={account.callout} />
     </Section>
 
-    <Section id="updates" title={updates.title}>
+    <Section id="updates" title={updates.title} lede={updates.lede}>
       <div class="prose">
         {updates.body.map((p) => <p set:html={p} />)}
       </div>

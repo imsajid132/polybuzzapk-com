@@ -65,13 +65,14 @@ export const builds = {
       '106 MB',
     ],
   ],
+  /* Doosra paragraph size ki wajah samjha raha tha, jo agla section poora
+     karta hai. Us mein se sirf do asal numbers yahan rakhe gaye. */
   body: [
-    'We read the signing certificate out of both files, and the fingerprint matches byte for byte. Android therefore accepts either one over a copy that came from Google Play, and your account behaves the same way afterwards. Only the bundled processor libraries differ.',
-    'The two files come from different mirrors, which package the same release differently, so the size gap tells you nothing about what is inside. Our copy of the 32-bit build measures exactly 110,712,364 bytes, the same 105.58 MB that APKMirror lists for it. The 32-bit build also carries 24 language packs where the other carries one. Both install through a split-APK installer rather than a tap.',
+    'We read the signing certificate out of both files, and the fingerprint matches byte for byte. Android therefore accepts either one over a copy that came from Google Play, and your account behaves the same way afterwards. Only the processor libraries and the language packs differ: our 32-bit copy measures 110,712,364 bytes — the 105.58 MB APKMirror lists — and carries 24 languages where the other carries one.',
   ],
   note:
-    '<strong>Not sure which one you need?</strong> Take the 192 MB file first. If your phone is too old for it, the installer refuses it outright rather than installing something broken — then come back for this one. ' +
-    'One difference matters when you install: this 32-bit file is an <code>.apkm</code> rather than an <code>.xapk</code>, and XAPK Installer does not read that wrapper. For this build use <a href="https://f-droid.org/packages/com.aefyr.sai.fdroid/" rel="noopener">SAI</a> instead, which reads both.',
+    '<strong>Not sure which one you need?</strong> Take the 192 MB file first — if your phone is too old, the installer refuses it outright rather than installing something broken. ' +
+    'One catch: the 32-bit file is an <code>.apkm</code>, which XAPK Installer does not read. Use <a href="https://f-droid.org/packages/com.aefyr.sai.fdroid/" rel="noopener">SAI</a> for that one; it reads both.',
 };
 
 export const meta = {
@@ -101,25 +102,14 @@ export const hero = {
     href: '#watch',
   },
   sub: 'Cloud Whale Interactive Technology · AI character chat',
-  /* Above the fold sirf wahi numbers jo file se khud nikale gaye hain. */
-  chips: [
-    `Version ${file.version}`,
-    file.updated,
-    'Android 7.0+',
-    'arm64 · XAPK',
-    'Not on Play Store',
-  ],
+  /* Teen paragraph, requirement ke mutabiq (1-3). Pehla batata hai app hai
+     kya, doosra kyun store par nahi, teesra ye page kya deta hai. Genre ki
+     list aur voice ki tafseel nikaal di: wo neeche "What PolyBuzz does"
+     mein pehle se hai, aur yahan dobara likhna sirf lambai barhata tha. */
   lede: [
-    /* Pehla paragraph batata hai ke PolyBuzz hai kya. Pehle lede seedha
-       "Google ne hata diya" se shuru hota tha, jo maan kar chalta tha ke
-       parhne wala app ko pehle se jaanta hai. Jo banda "polybuzz apk" search
-       kar ke aata hai, usay pehle ye chahiye ke wo sahi jagah par hai.
-       Har fact app ki apni listing aur neeche wale sections se liya hai —
-       pehli release ki tareekh verify nahi hui, isliye likhi nahi gayi. */
-    'PolyBuzz APK is the Android build of PolyBuzz: Live Your Story, the AI character chat app from Cloud Whale Interactive Technology, carried until recently under the name PolyBuzz: Chat with AI Friends. You pick a character out of a public library tagged Anime, Mafia, Fantasy, RPG, Sci-Fi, Horror and Celebrity, or you write your own \u2014 its personality, its opening scene and the way it speaks \u2014 and then hold a text conversation that carries forward between sessions instead of resetting every time you open it. Characters can speak their replies out loud, and their voices can be blended and adjusted. The app costs nothing to use; a paid membership and in-app coins raise the message limit and remove the ads.',
-    'Google removed the PolyBuzz listing from the Play Store on 5 December 2026. Apple removed the iPhone app seven weeks earlier, on 15 October. Neither company has explained the decision, and PolyBuzz has not published a statement about either removal.',
-    'The service itself kept running. PolyBuzz stores your account, your characters and your chat history on its own servers, and the website still serves them to any browser. Only the Android install route broke.',
-    'This page hosts the PolyBuzz APK, version 2.3.10 — the same build the stores carried, with the developer\u2019s own signature intact. We opened the file and read its manifest and signing block before publishing it, and every number below comes from that file rather than from another listing.',
+    'PolyBuzz APK is the Android build of PolyBuzz: Live Your Story \u2014 the AI character chat app from Cloud Whale Interactive Technology, which carried the name PolyBuzz: Chat with AI Friends until 2026. You pick a character out of a public library or write your own, then hold a conversation that carries forward between sessions instead of resetting. The app costs nothing to use; a paid membership and in-app coins raise the message limit and remove the ads.',
+    'Google removed the Play Store listing on 5 December 2026, seven weeks after Apple removed the iPhone app on 15 October. Neither company explained the decision, and PolyBuzz has published no statement about either removal. The service itself kept running \u2014 your account, your characters and your chat history sit on PolyBuzz\u2019s servers, and the website still serves them to any browser. Only the Android install route broke.',
+    'This page hosts that build, version 2.3.10, with the developer\u2019s own signature intact. We opened the file and read its manifest and signing block before publishing it, so every number below comes from the file rather than from another listing. The hash and the certificate fingerprint sit further down, and you can check both yourself.',
   ],
   /* Four facts above the fold, all of them read out of the file we host
      rather than copied off another listing. */
@@ -130,7 +120,6 @@ export const hero = {
     { k: 'Signed by', v: 'Cloud Whale — certificate checked' },
   ],
   button: 'Download PolyBuzz 2.3.10',
-  note: 'No sign-up and no redirect pages. One click starts the file.',
 };
 
 export const toc = [
@@ -154,20 +143,16 @@ export const toc = [
 
 export const whyGone = {
   title: 'Why PolyBuzz is not on the Play Store',
+  lede: 'Both stores dropped it in late 2026, and nobody has given a reason.',
   body: [
-    'Two removals happened about seven weeks apart. Apple pulled the iPhone app on 15 October 2026, and Google pulled the Android listing on 5 December 2026. The old Play link now returns a “not found” page, and a Play search for “polybuzz” brings up Character.AI, Chai and Talkie instead.',
-    'Nobody has given a reason. Google published no policy notice, Apple never named the app, and PolyBuzz has said nothing on either store. A lawsuit naming Google and PolyBuzz’s developer surfaced on 4 December, one day before the Android listing went, but no one has publicly connected the two.',
+    'Apple pulled the iPhone app on 15 October 2026; Google pulled the Android listing on 5 December. The old Play link now returns a “not found” page, and a Play search for “polybuzz” brings up Character.AI, Chai and Talkie instead.',
+    'Neither company has explained the decision: no policy notice from Google, no statement from Apple or PolyBuzz. A lawsuit naming Google and PolyBuzz’s developer surfaced on 4 December, one day before the listing went, but nobody has publicly connected the two.',
   ],
+  /* Yahan ek table thi jo agle section wali table ki hi baat kar rahi thi.
+     Wo hata di; jo ek baat sirf usi mein thi — pehle se installed app ka
+     kya banta hai — wo callout mein aa gayi. */
   callout:
-    '<strong>Removed is not the same as shut down.</strong> The service runs normally, logins work, and phones that already have the app keep using it. Only new installs from Google Play stopped.',
-  tableLede: 'Where PolyBuzz still works, and where it does not.',
-  head: ['Where', 'Works?', 'Detail'],
-  rows: [
-    ['The website', 'Yes', 'polybuzz.ai opens in any phone or desktop browser. Nothing to install.'],
-    ['A phone that already has it', 'Yes', 'A removed listing uninstalls nothing. It only cuts off updates through Play.'],
-    ['A new Android install', 'Yes, via APK', 'The file on this page.'],
-    ['A new iPhone install', 'No', 'A normal iPhone offers no sideloading route. Use the website instead.'],
-  ],
+    '<strong>Removed is not the same as shut down.</strong> The service runs normally, logins work, and a phone that already has the app keeps using it — a removed listing uninstalls nothing, it only cuts off updates through Play. Only new installs from Google Play stopped.',
   cta: 'The full timeline, and what the evidence does and does not support, sits on <a href="/what-happened/">what happened to PolyBuzz</a>.',
 };
 
@@ -181,9 +166,10 @@ export const whereNow = {
     ['PolyBuzz Android app', 'This page. Google Play stopped carrying it on 5 December 2026.', 'Yes, via the file below'],
     ['PolyBuzz iPhone app', 'Removed on 15 October 2026, with no sideloading route on a normal iPhone.', 'No — use the website'],
   ],
+  /* Do paragraph the; oopar wali table dono ka jawab pehle se de deti hai,
+     is liye sirf wo bacha jo parhne wale ko bataata hai karna kya hai. */
   body: [
-    'Most people searching for PolyBuzz right now simply want to reach it, and the confusion is reasonable: the app vanished from one phone while it kept working on another. The service never went anywhere. Only the two app-store listings did.',
-    'If you just want to chat, open the website and sign in — it carries the same characters, the same history and the same membership as the app. If you want an icon on your home screen and offline-style access, install the Android file from this page instead.',
+    'The service never went anywhere — only the two store listings did. To chat right now, open the website and sign in: same characters, same history, same membership. For an icon on your home screen, install the Android file from this page.',
   ],
 };
 
@@ -215,6 +201,7 @@ export const whatYouGet = {
 
 export const fileDetails = {
   title: 'PolyBuzz APK file details',
+  lede: 'Every value below came out of the file this page serves.',
   head: ['Detail', 'Value'],
   rows: [
     ['App name', file.name],
@@ -232,17 +219,15 @@ export const fileDetails = {
     ['Price', 'Free, with in-app purchases'],
   ],
   after:
-    'Two of those rows decide whether the file will work for you. The package name must read <code>ai.socialapps.speakmaster</code> — that is the real one, left over from the years when the app was called Poly.AI. And the architecture is <code>arm64-v8a</code>, which covers every Android phone sold since about 2016. Older 32-bit phones need the second build, and the next section hands it to you.',
+    'Two rows decide whether the file will work for you. The package name must read <code>ai.socialapps.speakmaster</code>, and the architecture <code>arm64-v8a</code> covers every Android phone sold since about 2016 — older 32-bit phones need the second build, which the next section hands you.',
 };
 
 export const sizes = {
   title: 'Why every download site lists a different size',
+  lede: 'Three mirrors quote three numbers for one release, and all three are honest.',
   body: [
-    'Search for this version and you will meet three different sizes. APKMirror lists 2.3.10 at 65.95 MB, Uptodown lists 127.52 MB, and the file on this page runs to 192 MB. None of them is wrong.',
-    'PolyBuzz ships as an Android App Bundle rather than one flat APK. Google Play normally splits that bundle and sends your phone only the pieces it needs — your processor, your screen density, your language. A mirror that publishes the base piece alone reports about 66 MB, while an archive that carries the base plus every needed split reports two to three times that.',
-    'Our file holds four pieces: the 161 MB base, a 37 MB arm64-v8a library split, and small English and mdpi resource splits. Add them up and you get the 192 MB figure, which is the honest size of a working install rather than the size of one fragment.',
-    'The packaging changed on 8 September 2026 with version 2.2.72. Before that the app shipped as a single APK of roughly 156 MB, which is why older listings still quote that number.',
-    'The 32-bit build below runs to 106 MB on the same logic. It came from a different mirror, which bundles the base with 24 language packs instead of one, so its total lands somewhere else again. Neither number says anything about what the app does once installed.',
+    'Three mirrors list version 2.3.10 at three sizes. APKMirror says 65.95 MB, APKCombo says 113.33 MB for an arm64-v8a XAPK, and the file here runs to 192 MB. None of them is wrong.',
+    'PolyBuzz ships as an Android App Bundle, so Google Play normally sends your phone only the pieces it needs and each mirror publishes a different slice. Ours holds four: the 161 MB base, a 37 MB arm64-v8a library split, and small English and mdpi resource splits. That is the size of a working install rather than of one fragment.',
   ],
   callout:
     '<strong>What this means when you install.</strong> A plain <code>.apk</code> taps to install. Both files here are split bundles — one <code>.xapk</code>, one <code>.apkm</code> — and Android cannot open either on its own. The install steps below explain what to use instead.',
@@ -250,11 +235,14 @@ export const sizes = {
 
 export const install = {
   title: 'How to install the PolyBuzz XAPK',
+  /* index.astro ye lede pehle se maang raha tha, data mein mojood nahi thi,
+     is liye page ke sab se zaroori section ka sirf heading dikh raha tha. */
+  lede: 'Five steps, about two minutes. The one that trips people up is the third.',
   steps: [
     {
       icon: 'chip',
       h: 'Check your phone is 64-bit',
-      p: 'The file in the button above carries arm64-v8a libraries only, and practically every Android phone sold since 2016 qualifies. If yours predates that, download the 32-bit build instead — the steps below apply to it unchanged.',
+      p: 'The file above carries arm64-v8a libraries only, which covers practically every Android phone sold since 2016. If yours is older, take the 32-bit build instead; the remaining steps are the same.',
     },
     {
       icon: 'down',
@@ -264,7 +252,7 @@ export const install = {
     {
       icon: 'split',
       h: 'Open it with XAPK Installer',
-      p: 'Tapping the file does nothing, because Android expects one APK and this is several of them in a wrapper. Install <a href="' + PLAY_URL + '" rel="noopener"><strong>XAPK Installer</strong></a> from the Play Store — it is free, and coming from the Play Store means there is nothing to allow first. Open it, pick the file you just downloaded, and tap install.',
+      p: 'Tapping the file does nothing: Android expects one APK and this is several in a wrapper. Install <a href="' + PLAY_URL + '" rel="noopener"><strong>XAPK Installer</strong></a> from the Play Store, free and with nothing to allow first. Open it, pick the file you downloaded, and tap install.',
     },
     {
       icon: 'key',
@@ -283,8 +271,9 @@ export const install = {
 
 export const verify = {
   title: 'How to check the file is genuine',
+  lede: 'Three checks, about a minute between them, and any one catches a repack.',
   body: [
-    'A file deserves only as much trust as the checks you run on it, and plenty of new files calling themselves PolyBuzz appeared after the app left the stores. Three checks take about a minute between them, and any one of them catches a repack.',
+    'Plenty of files calling themselves PolyBuzz appeared after the app left the stores, so it is worth spending that minute.',
   ],
   checks: [
     {
@@ -293,16 +282,16 @@ export const verify = {
     },
     {
       h: 'Compare the signing certificate',
-      p: `The app carries v2 and v3 signatures, and both builds carry the same certificate fingerprint, <code>${file.certSha256}</code>. Read the certificate and you will see a common name of <code>hire</code> rather than a company name — developers pick that label themselves, so the fingerprint identifies the signer, not the text.`,
+      p: `Both builds carry v2 and v3 signatures and the same fingerprint, <code>${file.certSha256}</code>. The certificate names itself <code>hire</code> rather than a company, because developers pick that label themselves — the fingerprint identifies the signer, the text does not.`,
     },
     {
       h: 'Install it over your current copy',
-      p: 'This check costs nothing and proves the most. Android compares signing certificates and blocks the install when they differ, so a file that goes on cleanly over a Play-installed copy carries the same key Google served you.',
+      p: 'This check costs nothing and proves the most. Android blocks an install when the certificates differ, so a file that goes on cleanly over a Play-installed copy carries the key Google served you.',
     },
   ],
   callouts: [
     '<strong>Play Protect may warn you.</strong> Android flags apps it did not install from Play, and PolyBuzz now falls in that group everywhere. The warning describes where a file came from, not what sits inside it.',
-    '<strong>Updates stop here.</strong> A sideloaded app does not update through Google Play. When a newer build appears you will have to come back and install it by hand.',
+    '<strong>Updates stop here.</strong> Google Play will not update a sideloaded app, so you install each newer build by hand.',
   ],
 };
 
@@ -316,7 +305,7 @@ export const aboutApp = {
     { h: 'Voice', p: 'Characters speak their replies out loud. You can blend and adjust voices to fit a character you built yourself.' },
   ],
   after:
-    'The app costs nothing to use. A paid membership and in-app coins raise the message limit, unlock better models, and remove ads. Most one-star reviews target that limit and those ads rather than the writing.',
+    'A paid membership and in-app coins also unlock better models. Most one-star reviews target the message limit and the ads rather than the writing.',
 };
 
 export const versions = {
@@ -432,7 +421,7 @@ export const genres = [
 
 export const permissions = {
   title: 'What the app asks your phone for',
-  lede: 'Sixty permissions are declared in the manifest. That number sounds worse than it is, and the breakdown is the point.',
+  lede: 'The manifest declares sixty permissions. That number sounds worse than it is, and the breakdown explains why.',
   head: ['Permission', 'What it would be for', 'Can you refuse it?'],
   rows: [
     ['Camera', 'Taking a picture for a profile or a character.', 'Yes — denied until you tap Allow'],
@@ -442,12 +431,12 @@ export const permissions = {
     ['Storage <span class="nw">· read and write</span>', 'Picking and saving images.', 'Yes, on Android 12 and below'],
     ['Notifications', 'Replies arriving while the app is closed.', 'Yes, on Android 13 and up'],
   ],
+  /* Paanch paragraph the, teen reh gaye. Koi fact nahi gayi — sirf wo jumle
+     gaye jo pehle kahi hui baat dobara keh rahe the. */
   body: [
-    'Those six are the whole of what Android will ever put to you as a question. Everything else is granted at install time and cannot be switched off individually — which is exactly why it is worth knowing how ordinary the rest of the list is.',
-    '<strong>Seventeen of the sixty are the same thing seventeen times.</strong> One notification-badge library asks Samsung, Huawei, HTC, Sony, Oppo, and four other launchers, separately, for permission to put an unread dot on the app icon. Each phone maker invented its own, so the library asks them all.',
-    '<strong>Five are advertising.</strong> Google’s advertising ID and the four newer Privacy Sandbox entries that replace it. <strong>Four more need a trip to Settings</strong> rather than a tap: drawing over other apps, changing system settings, usage access, and exact alarms. Android does not grant any of those from an install.',
-    'One entry, <code>INSTALL_GRANT_RUNTIME_PERMISSIONS</code>, is reserved for apps signed by the device manufacturer. A sideloaded app never receives it, so it sits in the manifest doing nothing at all.',
-    '<strong>Declared is not the same as used.</strong> A permission in a manifest is a request Android may put to you later, usually because a bundled library wanted the option. The six in the table are denied by default, every time, until you say otherwise.',
+    'Those six are the whole of what Android will ever put to you as a question. It grants the rest at install time and you cannot switch those off one by one, so the shape of the list matters.',
+    '<strong>Seventeen of the sixty are the same thing seventeen times.</strong> One notification-badge library asks Samsung, Huawei, HTC, Sony, Oppo and four other launchers separately for permission to put an unread dot on the app icon. <strong>Five more are advertising</strong> — Google’s advertising ID and the four Privacy Sandbox entries replacing it. <strong>Four need a trip to Settings</strong> rather than a tap: drawing over other apps, changing system settings, usage access and exact alarms.',
+    '<strong>Declared is not the same as used.</strong> A manifest entry is a request Android may put to you later, usually because a bundled library wanted the option — one of them, <code>INSTALL_GRANT_RUNTIME_PERMISSIONS</code>, works only for apps the manufacturer signed and does nothing here at all. The six in the table stay denied until you tap Allow.',
   ],
 };
 
@@ -469,16 +458,15 @@ export const account = {
     },
   ],
   callout:
-    '<strong>We have not tested buying anything from a sideloaded copy, so we are not going to tell you it works.</strong> If a paid membership matters to you, check Play before you uninstall anything.',
+    '<strong>We have not tested buying anything from a sideloaded copy, so we will not tell you it works.</strong> If a paid membership matters to you, check Play first.',
 };
 
 export const updates = {
   title: 'Keeping a sideloaded copy up to date',
+  lede: 'Nothing updates it for you, and the signing fingerprint decides what you can install.',
   body: [
-    'Google Play updates the apps it lists. It no longer lists this one, so nothing is going to update it for you. A sideloaded app stays on the version you installed until you install a newer one yourself.',
-    'That is less fragile than it sounds. Android installs a newer build straight over the old one and keeps your local data, on one condition: the new file has to carry the same signing certificate. That is the fingerprint printed in the file details above — compare it against anything claiming to be a PolyBuzz update before you install it.',
-    'A file that <em>refuses</em> to install over your existing copy has told you something useful for free. It was signed by somebody else.',
-    'This page carries 2.3.10. If a newer build appears and reaches us with the signature intact, this page gets it, and the fingerprint above will not have moved.',
+    'Google Play updates the apps it lists, and it no longer lists this one. A sideloaded copy therefore stays on the version you installed until you install a newer one by hand. Android puts a newer build straight over the old one and keeps your local data, on one condition: the new file has to carry the same signing certificate.',
+    'So compare that fingerprint against anything claiming to be a PolyBuzz update. A file that <em>refuses</em> to install over your existing copy has told you something useful for free — somebody else signed it. This page carries 2.3.10, and if a newer build reaches us with the signature intact, the fingerprint above will not have moved.',
   ],
 };
 
