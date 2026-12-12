@@ -110,6 +110,13 @@ export const hero = {
     'Not on Play Store',
   ],
   lede: [
+    /* Pehla paragraph batata hai ke PolyBuzz hai kya. Pehle lede seedha
+       "Google ne hata diya" se shuru hota tha, jo maan kar chalta tha ke
+       parhne wala app ko pehle se jaanta hai. Jo banda "polybuzz apk" search
+       kar ke aata hai, usay pehle ye chahiye ke wo sahi jagah par hai.
+       Har fact app ki apni listing aur neeche wale sections se liya hai —
+       pehli release ki tareekh verify nahi hui, isliye likhi nahi gayi. */
+    'PolyBuzz APK is the Android build of PolyBuzz: Live Your Story, the AI character chat app from Cloud Whale Interactive Technology, carried until recently under the name PolyBuzz: Chat with AI Friends. You pick a character out of a public library tagged Anime, Mafia, Fantasy, RPG, Sci-Fi, Horror and Celebrity, or you write your own \u2014 its personality, its opening scene and the way it speaks \u2014 and then hold a text conversation that carries forward between sessions instead of resetting every time you open it. Characters can speak their replies out loud, and their voices can be blended and adjusted. The app costs nothing to use; a paid membership and in-app coins raise the message limit and remove the ads.',
     'Google removed the PolyBuzz listing from the Play Store on 5 December 2026. Apple removed the iPhone app seven weeks earlier, on 15 October. Neither company has explained the decision, and PolyBuzz has not published a statement about either removal.',
     'The service itself kept running. PolyBuzz stores your account, your characters and your chat history on its own servers, and the website still serves them to any browser. Only the Android install route broke.',
     'This page hosts the PolyBuzz APK, version 2.3.10 — the same build the stores carried, with the developer\u2019s own signature intact. We opened the file and read its manifest and signing block before publishing it, and every number below comes from that file rather than from another listing.',
