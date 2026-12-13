@@ -76,10 +76,10 @@ export const builds = {
 };
 
 export const meta = {
-  title: 'PolyBuzz APK Download 2.3.10 — PolyBuzz AI Chat for Android',
+  title: 'PolyBuzz Download for Android — PolyBuzz APK 2.3.10 Signed',
   description:
-    'PolyBuzz APK download: the original signed 2.3.10 file, with the steps ' +
-    'to install it on Android and the hash to check it against.',
+    'PolyBuzz download for Android: the original signed PolyBuzz APK 2.3.10, ' +
+    'with the steps to install it and the hash to check it against.',
 };
 
 /* Play Store se aata hai, isliye user ko "unknown sources" wala qadam
@@ -88,7 +88,7 @@ const PLAY_URL =
   'https://play.google.com/store/apps/details?id=com.wuliang.xapkinstaller';
 
 export const hero = {
-  h1: 'Download PolyBuzz APK for Android',
+  h1: 'PolyBuzz download: the signed APK for Android',
   /* Yeh note button ke theek neeche baithta hai. Install ke steps page par
      pehle se mojood the, lekin neeche — user download daba kar, file tap kar
      ke, "unsupported file" dekh kar chala jaata tha, steps tak pohanche
