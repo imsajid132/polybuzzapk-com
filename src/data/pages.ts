@@ -5,7 +5,8 @@ export const whatHappened = {
     title: 'What Happened to PolyBuzz? Removed From Both App Stores',
     description:
       'PolyBuzz left the App Store on 15 October 2026 and Google Play on 5 ' +
-      'December 2026. Here is what is confirmed, what is not, and what still works.',
+      'December 2026. Whether it was deleted, whether it is safe to use now, ' +
+      'and what still works.',
   },
   h1: 'What happened to PolyBuzz?',
   lede:
@@ -22,6 +23,15 @@ export const whatHappened = {
       ],
       callout:
         'Those two December dates are a day apart, and that is the whole basis for most of the theories going around. Nobody has publicly connected them. Treat anyone who tells you the reason with confidence as guessing.',
+    },
+    {
+      id: 'deleted',
+      title: 'Was PolyBuzz deleted?',
+      body: [
+        'Deleted, shut down and delisted are three different things, and only the last one happened. The listings came down. The accounts, the characters and the chat history did not, because none of them ever lived in the store or on your phone.',
+        'You can settle this in a minute without trusting this page. Open polybuzz.ai in any browser, sign in with the account you used before, and look at your character list. If your chats load, nothing was deleted.',
+        'The confusion is fair enough. From a phone it looks exactly like deletion \u2014 the store says the app does not exist, searching the name returns Character.AI and Chai instead, and every link you saved is dead. None of that touches what sits on the server.',
+      ],
     },
     {
       id: 'banned',
@@ -50,6 +60,17 @@ export const whatHappened = {
       ],
     },
     {
+      id: 'safe',
+      title: 'Is PolyBuzz safe to use now?',
+      body: [
+        'The service itself did not change on 5 December. Same company, same servers, same account, and the same privacy policy you agreed to when you signed up. A listing coming down does not alter how your data is handled.',
+        'The real change is updates. A sideloaded app gets none, so any fix the developer ships \u2014 a security fix included \u2014 sits there until you download the new file and install it yourself. That is a genuine downside, and it is the honest argument for using the website instead.',
+        'The other risk is the one you choose: where the file comes from. A repackaged APK can carry anything and will not be signed by the developer, so check the certificate and the SHA-256 against what the <a href="/">download page</a> prints \u2014 here or anywhere else you get it.',
+      ],
+      callout:
+        '<strong>Android itself gives you one free check.</strong> It refuses to install a differently signed build over your existing copy, so if an installer tells you to uninstall PolyBuzz first, the file you are holding is not the developer\u2019s.',
+    },
+    {
       id: 'android',
       title: 'If you are on Android',
       body: [
@@ -68,6 +89,15 @@ export const whatHappened = {
       ],
     },
     {
+      id: 'not-working',
+      title: 'If PolyBuzz is not working',
+      body: [
+        'An app that was already installed keeps working, so if yours has stopped, the removal is probably not the cause. Check the website first: open polybuzz.ai in a browser and sign in.',
+        'If the site works and the app does not, the problem is the copy on your phone rather than the service. If neither works, it is your connection or an outage at their end, and there is nothing you can fix from this side.',
+        'If you get in and your chats are missing, check which method you signed in with. An account made through Google is a different account from one made by email at the same address, and the chats belong to whichever one created them.',
+      ],
+    },
+    {
       id: 'return',
       title: 'Will it come back?',
       body: [
@@ -75,6 +105,34 @@ export const whatHappened = {
         'If the listing is restored, the Play Store link starts resolving again and searching Play for the name returns the app rather than its competitors. That is the only signal that counts. A post claiming it is back, a new listing under a slightly different name, or a download page saying “re-uploaded” is none of those things.',
         'Until then nothing you need to do is urgent. The account is safe on the server whether or not you install anything, so there is no version of this where waiting costs you your chats.',
       ],
+    },
+  ],
+  /* Ye sawaal GSC ki queries aur Ahrefs ke cluster se aaye hain, isliye
+     lafz wahi rakhe hain jo log asal mein search karte hain. */
+  faq: [
+    {
+      q: 'Did PolyBuzz get deleted?',
+      a: 'No. The store listings were removed, but the service was not deleted. Your account, characters and chat history sit on PolyBuzz\u2019s servers and load normally when you sign in at polybuzz.ai.',
+    },
+    {
+      q: 'Is PolyBuzz shut down?',
+      a: 'No. A shut-down service stops answering; this one still does. The website loads, logins work, and installed copies of the app keep talking to the same servers.',
+    },
+    {
+      q: 'Is PolyBuzz banned?',
+      a: 'Nothing has confirmed a ban. A listing can come down because the company pulled it, because a review flagged it, or because of a legal hold, and neither Apple, Google nor PolyBuzz has said which applies here.',
+    },
+    {
+      q: 'Why was PolyBuzz removed from the App Store?',
+      a: 'Nobody has given a reason. Apple removed the iPhone app on 15 October 2026 without naming a policy, and PolyBuzz has not commented on it.',
+    },
+    {
+      q: 'Is PolyBuzz coming back to the Play Store?',
+      a: 'There is no way to answer that honestly. The one signal that counts is the Play link resolving again and a search for the name returning the app rather than its competitors.',
+    },
+    {
+      q: 'Is PolyBuzz safe to use?',
+      a: 'The service runs as it did before, with the same privacy policy. The new risk is that a sideloaded app receives no automatic updates, so security fixes only arrive when you install a newer file yourself.',
     },
   ],
 };
