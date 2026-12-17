@@ -33,7 +33,7 @@ export const file = {
   arch: 'arm64-v8a',
   splits: 'base · arm64-v8a · English · mdpi',
 
-  href: 'https://github.com/imsajid132/polybuzz-ai/releases/download/PolyBuzz-XAPK/PolyBuzz_+Live+Your+Story_2.3.10_APKPure.xapk',
+  href: 'https://github.com/imsajid132/polybuzz-ai/releases/download/PolyBuzz-XAPK/polybuzz_2.3.10_polybuzzapk.com.xapk',
 };
 
 // Usi release ka doosra variant — purane 32-bit phones ke liye.
@@ -46,7 +46,7 @@ export const file32 = {
   sha256: '4dcfabdb829de5072916e27e6c41e2965be4e23fe8f54e946583bef32eb19958',
   arch: 'armeabi-v7a',
   splits: 'base · armeabi-v7a · 24 languages · 2 screen densities',
-  href: 'https://github.com/imsajid132/polybuzz-ai/releases/download/PolyBuzz-XAPK/PolyBuzz_2.3.10_arm-v7a_APKMirror.apkm',
+  href: 'https://github.com/imsajid132/polybuzz-ai/releases/download/PolyBuzz-XAPK/polybuzz_2.3.10_arm-v7a_polybuzzapk.com.apkm',
 };
 
 export const builds = {
